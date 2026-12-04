@@ -153,7 +153,7 @@ function ItemRow({
           value={item.isAvailable}
           onValueChange={onToggle}
           disabled={busy}
-          trackColor={{ false: colors.mistDark, true: colors.brandLight }}
+          trackColor={{ false: colors.mistDark, true: colors.switchOn }}
           thumbColor={item.isAvailable ? colors.brand : colors.white}
         />
         <Text

@@ -5,6 +5,7 @@
 export const colors = {
   brand: "#563517", // coffee brown: buttons, headers, selected
   brandDark: "#3d2510", // pressed / headings
+    switchOn: "#c8a888", // light tan: switch track when ON
   brandLight: "#86613f",
   brandSoft: "#f3ebe2", // very light brown fill
   mist: "#e9e4de", // screen background (warm grey)

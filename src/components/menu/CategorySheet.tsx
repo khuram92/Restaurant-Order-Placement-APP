@@ -287,7 +287,7 @@ export default function CategorySheet({
                   value={isActive}
                   trackColor={{
                     false: colors.mistDark,
-                    true: colors.brandLight,
+                    true: colors.switchOn,
                   }}
                   thumbColor={isActive ? colors.brand : colors.white}
                 />

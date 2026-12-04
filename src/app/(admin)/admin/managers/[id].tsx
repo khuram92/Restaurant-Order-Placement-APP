@@ -247,12 +247,11 @@ export default function ManagerDetailScreen() {
               Alert.alert("Couldn't delete", getErrorMessage(err));
             }
           },
-        }, 
+        },
       ],
     );
   };
 
-  
   const header = (
     <Stack.Screen
       options={{
@@ -401,7 +400,7 @@ export default function ManagerDetailScreen() {
             <Switch
               value={m.isActive}
               onValueChange={onToggleActive}
-              trackColor={{ false: colors.mistDark, true: colors.brandLight }}
+              trackColor={{ false: colors.mistDark, true: colors.switchOn }}
               thumbColor={m.isActive ? colors.brand : colors.white}
             />
           )}

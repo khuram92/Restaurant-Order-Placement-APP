@@ -34,7 +34,6 @@ import {
 import type { Day, Restaurant } from "../../../../types/restaurant";
 import { deliveryFeeLabel } from "../../../../utils/deliveryFee";
 
-
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
 const DAY_LABELS: Record<Day, string> = {
@@ -419,7 +418,7 @@ export default function RestaurantDetailScreen() {
               <Switch
                 value={r.isActive}
                 onValueChange={onToggleActive}
-                trackColor={{ false: colors.mistDark, true: colors.brandLight }}
+                trackColor={{ false: colors.mistDark, true: colors.switchOn }}
                 thumbColor={r.isActive ? colors.brand : colors.white}
               />
             )}

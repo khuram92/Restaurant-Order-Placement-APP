@@ -333,7 +333,7 @@ function ToggleRow({
       <View pointerEvents="none">
         <Switch
           value={value}
-          trackColor={{ false: colors.mistDark, true: colors.brandLight }}
+          trackColor={{ false: colors.mistDark, true: colors.switchOn }}
           thumbColor={value ? colors.brand : colors.white}
         />
       </View>
@@ -1070,7 +1070,7 @@ export default function RestaurantForm({
                     onValueChange={(open) => setHour(index, { closed: !open })}
                     trackColor={{
                       false: colors.mistDark,
-                      true: colors.brandLight,
+                      true: colors.switchOn,
                     }}
                     thumbColor={!hour.closed ? colors.brand : colors.white}
                   />

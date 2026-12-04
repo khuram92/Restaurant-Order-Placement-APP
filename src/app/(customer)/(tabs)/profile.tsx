@@ -141,7 +141,7 @@ function SwitchRow({
         value={value}
         onValueChange={onChange}
         disabled={disabled}
-        trackColor={{ false: colors.mistDark, true: colors.brandLight }}
+        trackColor={{ false: colors.mistDark, true: colors.switchOn }}
         thumbColor={value ? colors.brand : colors.white}
       />
     </View>

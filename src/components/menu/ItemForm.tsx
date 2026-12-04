@@ -240,7 +240,7 @@ function ToggleRow({
       <View pointerEvents="none">
         <Switch
           value={value}
-          trackColor={{ false: colors.mistDark, true: colors.brandLight }}
+          trackColor={{ false: colors.mistDark, true: colors.switchOn }}
           thumbColor={value ? colors.brand : colors.white}
         />
       </View>
@@ -929,7 +929,7 @@ export default function ItemForm({
                       value={group.minSelect > 0}
                       trackColor={{
                         false: colors.mistDark,
-                        true: colors.brandLight,
+                        true: colors.switchOn,
                       }}
                       thumbColor={
                         group.minSelect > 0 ? colors.brand : colors.white
