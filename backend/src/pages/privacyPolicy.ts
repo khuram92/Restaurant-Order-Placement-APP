@@ -1,5 +1,5 @@
-const APP_NAME = "Restaurant Orders";
-const OWNER = "Muhammad Hashir";
+const APP_NAME = "DailyBrew";
+const OWNER = "Suave Solutions";
 const CONTACT_EMAIL = "your-real-email@gmail.com";
 const EFFECTIVE_DATE = "24 November 2026";
 

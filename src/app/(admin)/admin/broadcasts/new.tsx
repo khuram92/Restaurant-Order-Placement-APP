@@ -481,7 +481,7 @@ export default function NewBroadcastScreen() {
                 <Ionicons name="megaphone" size={11} color={colors.white} />
               </View>
               <Text className="ml-2 text-xs text-brand-light">
-                Restaurant Orders · now
+                DailyBrew · now
               </Text>
             </View>
             <Text

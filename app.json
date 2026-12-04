@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Restaurant-Order-Placement-APP",
+    "name": "DailyBrew",
     "slug": "Restaurant-Order-Placement-APP",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "restaurantorderplacementapp",
+    "scheme": "dailybrew",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",

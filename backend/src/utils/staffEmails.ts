@@ -28,7 +28,7 @@ export const sendManagerCredentials = async ({
     <div style="font-family:Arial,sans-serif;max-width:460px;margin:auto;padding:24px;border:1px solid #e9e4de;border-radius:12px">
       <h2 style="color:#563517;margin:0 0 12px">Hi ${firstName},</h2>
       <p style="color:#2e2117">${intro}</p>
-      <p style="color:#2e2117">Log in with <b>Staff Login</b> in the app:</p>
+      <p style="color:#2e2117">Log in with <b>Staff Login</b> in the DailyBrew app:</p>
       <table style="background:#f6f3ef;border-radius:8px;padding:12px;width:100%">
         <tr><td style="color:#756555">Email</td><td style="color:#2e2117"><b>${to}</b></td></tr>
         <tr><td style="color:#756555">Password</td><td style="color:#2e2117;font-family:monospace;font-size:16px"><b>${password}</b></td></tr>

@@ -112,7 +112,7 @@ export default function LoginScreen() {
               <Ionicons name="restaurant" size={44} color={colors.white} />
             </View>
             <Text className="mt-5 text-3xl font-extrabold text-brand-dark">
-              Welcome
+              Welcome to DailyBrew
             </Text>
             <Text className="mt-2 text-center text-base text-brand-light">
               Log in or sign up with your phone number or email
