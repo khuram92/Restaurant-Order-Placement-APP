@@ -766,16 +766,16 @@ export default function CustomerRestaurantScreen() {
                   })
                 }
                 hitSlop={6}
-                className="flex-row items-center rounded-full  bg-brand-light">
+                className="flex-row items-center rounded-full  bg-white border-brand border-2">
                 <RatingBadge
                   avg={r.ratingAvg}
                   count={r.ratingCount}
-                  size="md"
+                  size="sm"
                 />
                 <Ionicons
                   name="chevron-forward"
-                  size={13}
-                  color="white"
+                  size={14}
+                  color="#563517"
                   style={{ marginRight: 6, marginLeft: -4 }}
                 />
               </Pressable>
