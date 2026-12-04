@@ -309,7 +309,8 @@ const restaurantDetails = async (ctx: Ctx, args: Record<string, unknown>) => {
   const st = statusOf(r);
   const today = r.openingHours.find((h) => h.day === todayPk());
   const km = distanceOf(ctx, r);
-  const services = (["dineIn", "takeaway", "delivery"] as const).filter(
+  // add "dineIn", if wnat dineIN
+  const services = (["takeaway", "delivery"] as const).filter(
     (s) => r.services[s],
   );
 
