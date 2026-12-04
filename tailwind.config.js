@@ -6,15 +6,15 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#4e5c4a", // olive
-          dark: "#3b4638",
-          light: "#6f7d6a",
-          soft: "#e8ebe6",
+          DEFAULT: "#563517", // coffee brown
+          dark: "#3d2510",
+          light: "#86613f",
+          soft: "#f3ebe2",
         },
         mist: {
-          DEFAULT: "#e0e1df", // light grey
-          dark: "#c9cbc6",
-          light: "#f0f1ef",
+          DEFAULT: "#e9e4de", // warm light grey
+          dark: "#d4ccc2",
+          light: "#f6f3ef",
         },
       },
     },

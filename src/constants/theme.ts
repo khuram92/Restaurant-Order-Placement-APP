@@ -3,17 +3,17 @@
  * hex string in code (shadows, spinners, switches, pickers).
  */
 export const colors = {
-  brand: "#4e5c4a", // olive: buttons, headers, selected
-  brandDark: "#3b4638", // pressed / headings
-  brandLight: "#6f7d6a",
-  brandSoft: "#e8ebe6", // very light olive fill
-  mist: "#e0e1df", // screen background
-  mistDark: "#c9cbc6", // borders
-  mistLight: "#f0f1ef", // input background
+  brand: "#563517", // coffee brown: buttons, headers, selected
+  brandDark: "#3d2510", // pressed / headings
+  brandLight: "#86613f",
+  brandSoft: "#f3ebe2", // very light brown fill
+  mist: "#e9e4de", // screen background (warm grey)
+  mistDark: "#d4ccc2", // borders
+  mistLight: "#f6f3ef", // input background
   white: "#ffffff",
-  text: "#2c3329",
-  textMuted: "#6b7466",
-  placeholder: "#4e5c4a",
+  text: "#2e2117",
+  textMuted: "#756555",
+  placeholder: "#563517",
   danger: "#b42318",
 } as const;
 

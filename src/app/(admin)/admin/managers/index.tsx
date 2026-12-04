@@ -195,7 +195,7 @@ export default function AdminManagersScreen() {
             autoCorrect={false}
             autoCapitalize="none"
             selectionColor={colors.brand}
-            className="ml-2 flex-1 py-3 text-base text-[#2c3329]"
+            className="ml-2 flex-1 py-3 text-base text-[#2e2117]"
           />
           {!!search && (
             <Pressable onPress={() => setSearch("")} hitSlop={8}>
@@ -280,7 +280,7 @@ export default function AdminManagersScreen() {
             loadingMore ? (
               <ActivityIndicator color={colors.brand} className="my-4" />
             ) : undefined
-          } 
+          }
           ListEmptyComponent={
             <View className="flex-1 items-center justify-center py-16">
               <View

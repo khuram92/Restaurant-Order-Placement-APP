@@ -52,7 +52,7 @@ export default function FavoriteButton({
       accessibilityLabel={on ? "Remove from favourites" : "Add to favourites"}
       className={`${box} items-center justify-center rounded-full active:opacity-80`}
       style={{
-        backgroundColor: on ? colors.brandSoft : "rgba(44,51,41,0.45)",
+        backgroundColor: on ? colors.brandSoft : "rgba(46,33,23,0.45)",
       }}>
       <Ionicons
         name="heart"

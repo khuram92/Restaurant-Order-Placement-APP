@@ -160,7 +160,7 @@ export default function LoginScreen() {
                 onSubmitEditing={handleContinue}
                 editable={!loading}
                 selectionColor={colors.brand}
-                className="ml-3 flex-1 py-4 text-base text-[#2c3329]"
+                className="ml-3 flex-1 py-4 text-base text-[#2e2117]"
               />
             </View>
 
@@ -193,14 +193,14 @@ export default function LoginScreen() {
                   paddingVertical: 16,
                   alignItems: "center",
                   borderWidth: 2,
-                  borderColor: canSubmit ? "transparent" : "#4e5c4a",
+                  borderColor: canSubmit ? "transparent" : "#563517",
                 }}>
                 {loading ? (
                   <ActivityIndicator color={colors.white} />
                 ) : (
                   <Text
                     className={`text-base font-bold tracking-wide ${
-                      canSubmit ? "text-white" : "text-[#4e5c4a]"
+                      canSubmit ? "text-white" : "text-[#563517]"
                     }`}>
                     Continue
                   </Text>
@@ -211,7 +211,7 @@ export default function LoginScreen() {
             <View className="mt-5 flex-row items-center justify-center">
               <Ionicons
                 name="shield-checkmark"
-                size={13} 
+                size={13}
                 color={colors.brandLight}
               />
               <Text className="ml-1 text-xs text-brand-light">
@@ -227,7 +227,9 @@ export default function LoginScreen() {
             hitSlop={8}>
             <Text className="text-sm" style={{ color: colors.brandDark }}>
               Restaurant staff?{" "}
-              <Text className="font-bold text-[#0900fa]">Log in here</Text>
+              <Text className="font-bold text-brand underline">
+                Log in here
+              </Text>
             </Text>
           </Pressable>
         </KeyboardAvoidingView>

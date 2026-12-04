@@ -99,7 +99,7 @@ const timeLeftText = (r: CustomerRestaurant) => {
   const nowMin = now.getHours() * 60 + now.getMinutes();
   const open = toMin(today.open);
   let close = toMin(today.close);
-  if (close <= open) close += 24 * 60; 
+  if (close <= open) close += 24 * 60;
 
   const format = (mins: number) => {
     const h = Math.floor(mins / 60);
@@ -266,7 +266,7 @@ function InfoSheet({
       <View className="flex-1 justify-end">
         <Pressable
           className="absolute inset-0"
-          style={{ backgroundColor: "rgba(44,51,41,0.45)" }}
+          style={{ backgroundColor: "rgba(46,33,23,0.45)" }}
           onPress={onClose}
         />
 
@@ -966,7 +966,7 @@ export default function CustomerRestaurantScreen() {
             ))
           )}
         </View>
-        
+
         {backButton}
         <View className="absolute right-2 top-16">
           <FavoriteButton

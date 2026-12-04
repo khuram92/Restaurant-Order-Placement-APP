@@ -146,7 +146,7 @@ export default function CategorySheet({
         className="flex-1 justify-end">
         <Pressable
           className="absolute inset-0"
-          style={{ backgroundColor: "rgba(44,51,41,0.45)" }}
+          style={{ backgroundColor: "rgba(46,33,23,0.45)" }}
           onPress={onClose}
         />
 

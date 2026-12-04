@@ -158,7 +158,7 @@ export default function ItemSheet({
         className="flex-1 justify-end">
         <Pressable
           className="absolute inset-0"
-          style={{ backgroundColor: "rgba(44,51,41,0.45)" }}
+          style={{ backgroundColor: "rgba(46,33,23,0.45)" }}
           onPress={onClose}
         />
 
@@ -199,7 +199,7 @@ export default function ItemSheet({
                 onPress={onClose}
                 hitSlop={8}
                 className="absolute right-3 top-4 h-9 w-9 items-center justify-center rounded-full"
-                style={{ backgroundColor: "rgba(59,70,56,0.75)" }}>
+                style={{ backgroundColor: "rgba(61,37,16,0.75)" }}>
                 <Ionicons name="close" size={20} color={colors.white} />
               </Pressable>
             </View>

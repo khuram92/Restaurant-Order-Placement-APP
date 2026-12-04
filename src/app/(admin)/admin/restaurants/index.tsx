@@ -237,7 +237,7 @@ export default function AdminRestaurantsScreen() {
             placeholderTextColor={colors.placeholder}
             autoCorrect={false}
             selectionColor={colors.brand}
-            className="ml-2 flex-1 py-3 text-base text-[#2c3329]"
+            className="ml-2 flex-1 py-3 text-base text-[#2e2117]"
           />
           {!!search && (
             <Pressable onPress={() => setSearch("")} hitSlop={8}>

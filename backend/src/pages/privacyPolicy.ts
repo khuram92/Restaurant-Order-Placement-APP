@@ -4,7 +4,7 @@ const CONTACT_EMAIL = "your-real-email@gmail.com";
 const EFFECTIVE_DATE = "24 November 2026";
 
 const css = `
-  :root { --brand:#4e5c4a; --dark:#2c3329; --light:#6f7d6a; --mist:#e0e1df; }
+  :root { --brand:#563517; --dark:#2e2117; --light:#86613f; --mist:#e9e4de; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
          color:var(--dark); background:var(--mist); line-height:1.6; }

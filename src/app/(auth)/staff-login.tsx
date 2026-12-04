@@ -76,26 +76,16 @@ export default function StaffLoginScreen() {
       colors={BG}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={{ flex: 1 }}
-      >
-    
-      <View
-        className="absolute -left-16 -top-10 h-56 w-56 rounded-full bg-brand-light/18"
-    
-      />
-      <View
-       className="absolute -right-20 bottom-32 h-64 w-64 rounded-full bg-brand/30"
-      />
+      style={{ flex: 1 }}>
+      <View className="absolute -left-16 -top-10 h-56 w-56 rounded-full bg-brand-light/18" />
+      <View className="absolute -right-20 bottom-32 h-64 w-64 rounded-full bg-brand/30" />
 
       <SafeAreaView className="flex-1">
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : undefined}
           className="flex-1 justify-center px-6">
-         
           <View className="mb-8 items-center">
-            <View
-              className="h-20 w-20 items-center justify-center rounded-full bg-brand shadow-lg"
-             >
+            <View className="h-20 w-20 items-center justify-center rounded-full bg-brand shadow-lg">
               <Ionicons
                 name="shield-checkmark"
                 size={38}
@@ -110,9 +100,7 @@ export default function StaffLoginScreen() {
             </Text>
           </View>
 
-       
           <View className="rounded-3xl bg-mist-light p-6 shadow-lg">
-            
             <Text className="mb-2 text-sm font-semibold text-brand-dark">
               Email
             </Text>
@@ -135,7 +123,7 @@ export default function StaffLoginScreen() {
                 keyboardType="email-address"
                 editable={!loading}
                 selectionColor={colors.brand}
-                className="ml-3 flex-1 py-4 text-base text-[#2c3329]"
+                className="ml-3 flex-1 py-4 text-base text-[#2e2117]"
               />
             </View>
 
@@ -164,7 +152,7 @@ export default function StaffLoginScreen() {
                 onSubmitEditing={handleLogin}
                 editable={!loading}
                 selectionColor={colors.brand}
-                className="ml-3 flex-1 py-4 text-base text-[#2c3329]"
+                className="ml-3 flex-1 py-4 text-base text-[#2e2117]"
               />
               <Pressable
                 onPress={() => setShowPassword((s) => !s)}
@@ -202,7 +190,7 @@ export default function StaffLoginScreen() {
                   borderRadius: 16,
                   paddingVertical: 16,
                   borderWidth: 2,
-                  borderColor: canSubmit ? "transparent" : "#4e5c4a",
+                  borderColor: canSubmit ? "transparent" : "#563517",
                   alignItems: "center",
                 }}>
                 {loading ? (
@@ -210,7 +198,7 @@ export default function StaffLoginScreen() {
                 ) : (
                   <Text
                     className={`text-base font-bold tracking-wide ${
-                      canSubmit ? "text-white" : "text-[#4e5c4a]"
+                      canSubmit ? "text-white" : "text-[#563517]"
                     }`}>
                     Login
                   </Text>
@@ -226,7 +214,9 @@ export default function StaffLoginScreen() {
             hitSlop={8}>
             <Text className="text-sm" style={{ color: colors.brandDark }}>
               Not staff?{" "}
-              <Text className="font-bold text-[#0900fa]">Customer login</Text>
+              <Text className="font-bold text-brand underline">
+                Customer login
+              </Text>
             </Text>
           </Pressable>
         </KeyboardAvoidingView>

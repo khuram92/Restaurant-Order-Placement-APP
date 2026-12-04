@@ -689,7 +689,7 @@ export default function ItemForm({
                 style={{ width: "100%", height: "100%" }}
                 contentFit="cover"
               />
-              <View className="absolute bottom-3 right-3 flex-row items-center rounded-full px-3 py-1.5 bg-[rgba(59,70,56,0.8)]">
+              <View className="absolute bottom-3 right-3 flex-row items-center rounded-full px-3 py-1.5 bg-[rgba(61,37,16,0.8)]">
                 <Ionicons name="camera" size={14} color={colors.white} />
                 <Text className="ml-1 text-xs font-bold text-white">
                   Change

@@ -5,11 +5,11 @@ import type { ComponentProps } from "react";
 import { Pressable, Text, View } from "react-native";
 import { cardShadow, colors } from "../../constants/theme";
 import type { CustomerRestaurant, ServiceKey } from "../../types/restaurant";
+import { deliveryFeeLabel } from "../../utils/deliveryFee";
 import { formatKm } from "../../utils/geo";
+import { backAtTime } from "../../utils/restaurantStatus";
 import FavoriteButton from "./FavoriteButton";
 import RatingBadge from "./RatingBadge";
-import { deliveryFeeLabel } from "../../utils/deliveryFee";
-import { backAtTime } from "../../utils/restaurantStatus";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
@@ -50,12 +50,12 @@ export default function RestaurantCard({
         )}
 
         {!item.isOpenNow && (
-          <View className="absolute inset-0 bg-[#2c3329]/35" />
+          <View className="absolute inset-0 bg-[#2e2117]/35" />
         )}
 
         <View
           className={`absolute left-3 top-3 flex-row items-center rounded-full px-2.5 py-1 ${
-            item.isOpenNow ? "bg-brand" : "bg-[#2c3329]"
+            item.isOpenNow ? "bg-brand" : "bg-[#2e2117]"
           }`}>
           <Ionicons
             name={item.isOpenNow ? "time" : "moon"}
@@ -120,8 +120,11 @@ export default function RestaurantCard({
             className="mt-2 flex-row items-center self-start rounded-xl px-2.5 py-1.5"
             style={{ backgroundColor: colors.brandSoft }}>
             <Ionicons name="restaurant" size={13} color={colors.brand} />
-            <Text className="ml-1.5 flex-shrink text-sm text-brand-dark" numberOfLines={1}>
-              Serves <Text className="font-bold">{item.matchedDishes.join(", ")}</Text>
+            <Text
+              className="ml-1.5 flex-shrink text-sm text-brand-dark"
+              numberOfLines={1}>
+              Serves{" "}
+              <Text className="font-bold">{item.matchedDishes.join(", ")}</Text>
             </Text>
           </View>
         )}

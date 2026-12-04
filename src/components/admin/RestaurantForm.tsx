@@ -117,7 +117,7 @@ export const restaurantToValues = (r: Restaurant): RestaurantFormValues => ({
   city: r.address.city,
   lat: r.location ? String(r.location.coordinates[1]) : "",
   lng: r.location ? String(r.location.coordinates[0]) : "",
-  services: { ...r.services,dineIn: false },
+  services: { ...r.services, dineIn: false },
   deliveryFee: String(r.deliveryFee),
   minOrder: String(r.minOrder),
   deliveryRadiusKm: String(r.deliveryRadiusKm),
@@ -143,9 +143,8 @@ export const valuesToInput = (
     return { error: "Enter a valid phone number" };
   }
 
-
   // !v.services.dineIn && addd below if needed dine in
-  if ( !v.services.takeaway && !v.services.delivery) {
+  if (!v.services.takeaway && !v.services.delivery) {
     return { error: "Turn on at least one service" };
   }
 
@@ -287,7 +286,7 @@ function Field({
           multiline={multiline}
           editable={!disabled}
           selectionColor={colors.brand}
-          className="flex-1 py-3 text-base text-[#2c3329]"
+          className="flex-1 py-3 text-base text-[#2e2117]"
           style={
             multiline ? { minHeight: 80, textAlignVertical: "top" } : undefined
           }
@@ -438,7 +437,7 @@ function CuisinesInput({
               returnKeyType="done"
               submitBehavior="submit"
               selectionColor={colors.brand}
-              className="py-3 text-base text-[#2c3329]"
+              className="py-3 text-base text-[#2e2117]"
             />
           </View>
           <Pressable
@@ -551,7 +550,7 @@ function ImagesSection({
         )}
         <View
           className="absolute right-3 top-3 rounded-full px-3 py-1"
-          style={{ backgroundColor: "rgba(59,70,56,0.8)" }}>
+          style={{ backgroundColor: "rgba(61,37,16,0.8)" }}>
           <Text className="text-xs font-semibold text-white">
             {coverUri ? "Change cover" : "Cover"}
           </Text>
