@@ -607,7 +607,7 @@ export default function CustomerRestaurantScreen() {
     <Pressable
       onPress={() => router.back()}
       hitSlop={8}
-      className="absolute left-2 h-10 w-10 items-center top-4 justify-center rounded-full bg-brand-light">
+      className="absolute left-2 h-10 w-10 items-center top-16 justify-center rounded-full bg-brand-light">
       <Ionicons name="chevron-back" size={22} color={colors.white} />
     </Pressable>
   );
@@ -625,7 +625,7 @@ export default function CustomerRestaurantScreen() {
   if (error || !restaurant) {
     return (
       <View
-        className="flex-1 items-center justify-center px-8"
+        className="flex-1 items-center justify-center  "
         style={{ backgroundColor: colors.mist }}>
         {backButton}
         <Ionicons name="alert-circle" size={44} color={colors.brandLight} />
@@ -713,7 +713,7 @@ export default function CustomerRestaurantScreen() {
           </View>
 
           <View
-            className="-mt-10 mx-4 rounded-3xl bg-white p-4"
+            className="-mt-8 mx-4 rounded-3xl bg-white p-4"
             style={cardShadow}>
             <View className="flex-row items-center">
               <View className="mr-3 h-14 w-14 items-center justify-center border-2 border-brand-light bg-brand-soft overflow-hidden rounded-2xl">
@@ -966,8 +966,9 @@ export default function CustomerRestaurantScreen() {
             ))
           )}
         </View>
+        
         {backButton}
-        <View className="absolute right-2 top-4">
+        <View className="absolute right-2 top-16">
           <FavoriteButton
             restaurantId={r._id}
             isFavorite={!!r.isFavorite}
