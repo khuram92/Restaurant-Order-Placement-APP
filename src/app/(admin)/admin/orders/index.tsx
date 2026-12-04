@@ -499,7 +499,8 @@ export default function AdminOrdersScreen() {
             selected={!!filters.restaurantId}
             onPress={() => setPickerOpen(true)}
           />
-          {(["dineIn", "takeaway", "delivery"] as OrderType[]).map((t) => (
+          {/* add "dineIn",  below if dine in needed*/}
+          {([ "takeaway", "delivery"] as OrderType[]).map((t) => (
             <Chip
               key={t}
               icon={ORDER_TYPE_INFO[t].icon}

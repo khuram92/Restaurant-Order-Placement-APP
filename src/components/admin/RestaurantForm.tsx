@@ -90,7 +90,7 @@ export const emptyRestaurantValues = (): RestaurantFormValues => ({
   city: "",
   lat: "",
   lng: "",
-  services: { dineIn: true, takeaway: true, delivery: false },
+  services: { dineIn: false, takeaway: true, delivery: false },
   deliveryFee: "0",
   minOrder: "0",
   deliveryRadiusKm: "5",
@@ -117,7 +117,7 @@ export const restaurantToValues = (r: Restaurant): RestaurantFormValues => ({
   city: r.address.city,
   lat: r.location ? String(r.location.coordinates[1]) : "",
   lng: r.location ? String(r.location.coordinates[0]) : "",
-  services: { ...r.services },
+  services: { ...r.services,dineIn: false },
   deliveryFee: String(r.deliveryFee),
   minOrder: String(r.minOrder),
   deliveryRadiusKm: String(r.deliveryRadiusKm),
@@ -143,7 +143,9 @@ export const valuesToInput = (
     return { error: "Enter a valid phone number" };
   }
 
-  if (!v.services.dineIn && !v.services.takeaway && !v.services.delivery) {
+
+  // !v.services.dineIn && addd below if needed dine in
+  if ( !v.services.takeaway && !v.services.delivery) {
     return { error: "Turn on at least one service" };
   }
 
@@ -759,7 +761,7 @@ export default function RestaurantForm({
 
   const pickerHour = picker ? values.openingHours[picker.index] : undefined;
   const deliveryOff = !values.services.delivery;
-  const dineInOff = !values.services.dineIn;
+  // const dineInOff = !values.services.dineIn;
 
   return (
     <KeyboardAvoidingView
@@ -1002,7 +1004,7 @@ export default function RestaurantForm({
             </View>
           )}
 
-          {/* Dine-in settings */}
+          {/* Dine-in settings
           <Text className="mb-2 mt-1 text-xs font-bold uppercase tracking-wide text-brand-light">
             Dine-in
           </Text>
@@ -1017,7 +1019,7 @@ export default function RestaurantForm({
               suffix="seats"
               disabled={dineInOff}
             />
-          </View>
+          </View> */}
         </Section>
 
         {/* 5. Opening hours */}

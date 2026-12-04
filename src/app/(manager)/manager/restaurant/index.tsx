@@ -449,13 +449,13 @@ export default function ManagerRestaurantScreen() {
               value={r.minOrder > 0 ? money(r.minOrder) : "None"}
             />
             <Row icon="calculator" label="Tax" value={`${r.taxRate}%`} />
-            {r.services.dineIn && (
+            {/* {r.services.dineIn && (
               <Row
                 icon="people"
                 label="Dine-in seats"
                 value={String(r.seatingCapacity)}
               />
-            )}
+            )} */}
           </Card>
 
           {/* Contact */}

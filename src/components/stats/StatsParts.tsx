@@ -264,10 +264,12 @@ export function SeriesChart({
 // ---------- Dine-in / Takeaway / Delivery split ----------
 export function TypeSplit({ byType }: { byType: OrderStats["byType"] }) {
   const total = byType.reduce((s, t) => s + t.orders, 0);
-  const rows = (["dineIn", "takeaway", "delivery"] as const).map((type) => ({
-    type,
-    ...(byType.find((t) => t.type === type) ?? { orders: 0, revenue: 0 }),
-  }));
+  const rows = (["dineIn", "takeaway", "delivery"] as const)
+    .map((type) => ({
+      type,
+      ...(byType.find((t) => t.type === type) ?? { orders: 0, revenue: 0 }),
+    }))
+    .filter((r) => r.type !== "dineIn" || r.orders > 0);
 
   return (
     <StatsCard title="Order types" icon="pie-chart">
@@ -365,8 +367,17 @@ export function RankedList({
               </Text>
               <Text className="text-xs text-brand-light">{r.sub}</Text>
             </View>
-              <Text className="text-sm font-extrabold text-brand-dark">{r.main}</Text>
-            {!!r.onPress && <Ionicons name="chevron-forward" size={16} color={colors.brandLight} style={{ marginLeft: 4 }} />}
+            <Text className="text-sm font-extrabold text-brand-dark">
+              {r.main}
+            </Text>
+            {!!r.onPress && (
+              <Ionicons
+                name="chevron-forward"
+                size={16}
+                color={colors.brandLight}
+                style={{ marginLeft: 4 }}
+              />
+            )}
           </Pressable>
         ))
       )}

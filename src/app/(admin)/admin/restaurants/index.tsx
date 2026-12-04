@@ -28,7 +28,7 @@ const FILTERS: { key: RestaurantStatusFilter; label: string }[] = [
 // ---------- One restaurant card ----------
 function RestaurantCard({ item }: { item: Restaurant }) {
   const services = [
-    { on: item.services.dineIn, icon: "restaurant" as const, label: "Dine-in" },
+    // { on: item.services.dineIn, icon: "restaurant" as const, label: "Dine-in" },
     {
       on: item.services.takeaway,
       icon: "bag-handle" as const,

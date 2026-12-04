@@ -464,11 +464,11 @@ export default function RestaurantDetailScreen() {
 
           <Card title="Services" icon="grid">
             <View className="flex-row gap-2">
-              <ServiceBadge
+              {/* <ServiceBadge
                 icon="restaurant"
                 label="Dine-in"
                 on={r.services.dineIn}
-              />
+              /> */}
               <ServiceBadge
                 icon="bag-handle"
                 label="Takeaway"
@@ -485,9 +485,9 @@ export default function RestaurantDetailScreen() {
           <Card title="Settings" icon="pricetag">
             <View className="flex-row flex-wrap justify-between">
               <SettingTile label="Tax" value={`${r.taxRate}%`} />
-              {r.services.dineIn && (
+              {/* {r.services.dineIn && (
                 <SettingTile label="Seats" value={String(r.seatingCapacity)} />
-              )}
+              )} */}
               {r.services.delivery && (
                 <>
                   <SettingTile
