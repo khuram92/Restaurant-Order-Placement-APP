@@ -227,7 +227,7 @@ export default function LoginScreen() {
             hitSlop={8}>
             <Text className="text-sm" style={{ color: colors.brandDark }}>
               Restaurant staff?{" "}
-              <Text className="font-bold text-brand underline">
+              <Text className="font-bold text-white underline">
                 Log in here
               </Text>
             </Text>

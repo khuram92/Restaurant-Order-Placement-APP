@@ -214,7 +214,7 @@ export default function StaffLoginScreen() {
             hitSlop={8}>
             <Text className="text-sm" style={{ color: colors.brandDark }}>
               Not staff?{" "}
-              <Text className="font-bold text-brand underline">
+              <Text className="font-bold text-white underline">
                 Customer login
               </Text>
             </Text>
