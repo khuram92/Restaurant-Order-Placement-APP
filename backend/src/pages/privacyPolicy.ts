@@ -40,8 +40,8 @@ export const privacyPolicyHtml = `<!DOCTYPE html>
 
 <section>
   <h2>Who we are</h2>
-  <p>${APP_NAME} is a food ordering app run by ${OWNER}. It lets customers order from
-  partner restaurants for dine-in, takeaway or delivery, and lets restaurant staff manage
+    <p>${APP_NAME} is a coffee ordering app run by ${OWNER}. It lets customers order from
+  ${APP_NAME} branches for takeaway or delivery, and lets branch staff manage
   those orders. This policy explains what information the app collects, why, and the
   choices you have. Questions: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
 </section>

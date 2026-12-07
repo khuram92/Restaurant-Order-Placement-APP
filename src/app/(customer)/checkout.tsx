@@ -848,7 +848,7 @@ export default function CheckoutScreen() {
                 <Text className="text-sm text-brand">
                   {type === "delivery"
                     ? "Pay the rider when it arrives"
-                    : "Pay at the restaurant"}
+                    : "Pay when you pick it up"}
                 </Text>
               </View>
               <Ionicons name="radio-button-on" size={22} color={colors.brand} />
