@@ -131,7 +131,6 @@ export default function AdminStatsDashboard() {
                   <Text className="text-xs font-bold uppercase tracking-wide text-brand-light">
                     Live now · all restaurants
                   </Text>
-                
                 </View>
                 <Ionicons
                   name="chevron-forward"
