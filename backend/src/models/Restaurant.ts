@@ -44,6 +44,7 @@ export interface IRestaurant {
   deliveryFeePerKm: number;
   minOrder: number; // PKR
   deliveryRadiusKm: number;
+  isBrandMenu: boolean;
   taxRate: number; // percent, e.g. 16
   seatingCapacity: number; // total dine-in seats
   isActive: boolean;
@@ -163,6 +164,7 @@ const restaurantSchema = new Schema<IRestaurant>(
     reopensAt: { type: Date, default: null },
     ratingAvg: { type: Number, default: 0, min: 0, max: 5 },
     ratingCount: { type: Number, default: 0, min: 0 },
+    isBrandMenu: { type: Boolean, default: false },
     createdBy: { type: Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true },
