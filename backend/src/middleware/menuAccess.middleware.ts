@@ -20,7 +20,7 @@ export const adminMenuAccess = async (req: Request, res: Response, next: NextFun
   if (!mongoose.isValidObjectId(restaurantId)) {
     return res.status(400).json({ message: "Invalid restaurant id" });
   }
-  if (!(await Restaurant.exists({ _id: restaurantId }))) {
+    if (!(await Restaurant.exists({ _id: restaurantId }).setOptions({ includeBrand: true })))  {
     return res.status(404).json({ message: "Restaurant not found" });
   }
   res.locals.restaurantId = restaurantId;
