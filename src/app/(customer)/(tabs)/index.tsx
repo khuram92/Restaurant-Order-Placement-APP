@@ -1,3 +1,4 @@
+import AssistantSheet from "@/components/customer/AssistantSheet";
 import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
@@ -20,6 +21,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import LastBranchCard from "../../../components/customer/LastBranchCard";
 import NotificationBell from "../../../components/customer/NotificationBell";
 import RestaurantCard from "../../../components/customer/RestaurantCard";
 import { cardShadow, colors } from "../../../constants/theme";
@@ -29,7 +31,6 @@ import { getCurrentAddress, getQuickPosition } from "../../../lib/location";
 import { setMyLocation, useMyLocation } from "../../../lib/myLocation";
 import { browseRestaurants } from "../../../services/restaurantApi";
 import type { CustomerRestaurant, ServiceKey } from "../../../types/restaurant";
-import AssistantSheet from "@/components/customer/AssistantSheet";
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
 const SERVICES: { key: ServiceKey; label: string; icon: IconName }[] = [
@@ -73,6 +74,11 @@ export default function CustomerHome() {
   const [sort, setSort] = useState<"name" | "nearest">("name");
   const [locating, setLocating] = useState(false);
 
+  const pickedSort = useRef(false);
+  useEffect(() => {
+    if (here && !pickedSort.current) setSort("nearest");
+  }, [here]);
+
   // Quiet check on open: only works if location was allowed before (no popup)
   useEffect(() => {
     if (!myLoc)
@@ -80,9 +86,10 @@ export default function CustomerHome() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** Nearest ON = always a fresh GPS fix, shared with every screen */
   const chooseSort = async (next: "name" | "nearest") => {
+    pickedSort.current = true;
     if (next === "name") return setSort("name");
+
     setLocating(true);
     try {
       const loc = await getCurrentAddress(); // asks for permission if needed
@@ -334,6 +341,9 @@ export default function CustomerHome() {
               }
             />
           )}
+          ListHeaderComponent={
+            !filtered ? <LastBranchCard here={here} /> : undefined
+          }
           contentContainerStyle={{ padding: 16, flexGrow: 1 }}
           keyboardShouldPersistTaps="handled"
           refreshControl={
@@ -391,7 +401,10 @@ export default function CustomerHome() {
         <Ionicons name="chatbubbles" size={18} color={colors.white} />
         <Text className="ml-1.5 text-sm font-extrabold text-white">Ask AI</Text>
       </Pressable>
-      <AssistantSheet visible={assistantOpen} onClose={() => setAssistantOpen(false)} />
+      <AssistantSheet
+        visible={assistantOpen}
+        onClose={() => setAssistantOpen(false)}
+      />
     </View>
   );
 }
