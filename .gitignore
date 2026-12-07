@@ -46,3 +46,4 @@ example
 .claude/
 
 /Claude outputs/
+*.log
