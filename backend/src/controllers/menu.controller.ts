@@ -8,6 +8,12 @@ import {
   uploadMenuItemImage,
 } from "../utils/cloudinary.js";
 import {
+  CATEGORY_SYNC_FIELDS,
+  ITEM_SYNC_FIELDS,
+  markOverrides,
+  snapshot,
+} from "../utils/brandOverrides.js";
+import {
   availabilitySchema,
   createCategorySchema,
   createItemSchema,
@@ -57,7 +63,9 @@ const nameTaken = (restaurantId: string, name: string, exceptId?: string) =>
   }).collation(CASE_INSENSITIVE);
 const resolveCuisine = async (restaurantId: string, cuisine: string) => {
   if (cuisine === "") return "";
-  const restaurant = await Restaurant.findById(restaurantId).select("cuisines");
+  const restaurant = await Restaurant.findById(restaurantId)
+    .select("cuisines")
+    .setOptions({ includeBrand: true });
   const match = restaurant?.cuisines.find(
     (c) => c.toLowerCase() === cuisine.toLowerCase(),
   );
@@ -88,12 +96,23 @@ const applyFields = (
   }
 };
 
+/**
+ * Brand Menu photos are shared by the branch copies. Only delete the Cloudinary
+ * file when no other item still shows it.
+ */
+const photoStillUsed = (item: { _id: unknown; image?: string | undefined }) => {
+  const file = item.image?.split("?")[0]?.split("/").slice(-2).join("/"); // "<restaurantId>/<itemId>.jpg"
+  if (!file) return Promise.resolve(null);
+  const key = file.replace(/\.[a-z0-9]+$/i, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return MenuItem.exists({ _id: { $ne: item._id }, image: { $regex: key } });
+};
+
 export const getMenu = async (_req: Request, res: Response) => {
   const restaurantId = restaurantOf(res);
   const [categories, items, restaurant] = await Promise.all([
     MenuCategory.find({ restaurantId }).sort({ sortOrder: 1, createdAt: 1 }),
     MenuItem.find({ restaurantId }).sort({ sortOrder: 1, createdAt: 1 }),
-    Restaurant.findById(restaurantId).select("cuisines"),
+    Restaurant.findById(restaurantId).select("cuisines").setOptions({ includeBrand: true }),
   ]);
 
   res.json({
@@ -164,7 +183,9 @@ export const updateCategory = async (req: Request, res: Response) => {
     data.cuisine = cuisine;
   }
 
+  const before = snapshot(category, CATEGORY_SYNC_FIELDS);
   applyFields(category, data);
+  if (category.brandCategoryId) markOverrides(category, before, CATEGORY_SYNC_FIELDS);
   await category.save();
   res.json({ category });
 };
@@ -261,7 +282,9 @@ export const updateItem = async (req: Request, res: Response) => {
     item.sortOrder = await nextSortOrder("item", { restaurantId, categoryId });
   }
 
+  const before = snapshot(item, ITEM_SYNC_FIELDS);
   applyFields(item, parsed.data);
+  if (item.brandItemId) markOverrides(item, before, ITEM_SYNC_FIELDS);
   await item.save();
   res.json({ item });
 };
@@ -283,7 +306,7 @@ export const deleteItem = async (req: Request, res: Response) => {
   const item = await findItemOr404(req, res);
   if (!item) return;
 
-  const hadImage = !!item.image;
+  const hadImage = !!item.image && !(await photoStillUsed(item));
   await item.deleteOne();
 
   // A Cloudinary problem shouldn't undo the delete
@@ -313,6 +336,7 @@ export const uploadItemImage = async (req: Request, res: Response) => {
       item.id,
     );
     item.image = `${result.secure_url}?v=${result.version}`; // ?v= skips the phone's cached old photo
+    if (item.brandItemId && !item.overrides.includes("image")) item.overrides.push("image");
     await item.save();
     res.json({ item });
   } catch (error) {
@@ -331,7 +355,7 @@ export const removeItemImage = async (req: Request, res: Response) => {
   if (!item.image) return res.json({ item });
 
   try {
-    await deleteMenuItemImage(restaurantOf(res), item.id);
+    if (!(await photoStillUsed(item))) await deleteMenuItemImage(restaurantOf(res), item.id);
   } catch (error) {
     console.error(
       "⚠️ Couldn't delete menu item photo:",
@@ -340,6 +364,7 @@ export const removeItemImage = async (req: Request, res: Response) => {
   }
 
   item.set("image", undefined);
+  if (item.brandItemId && !item.overrides.includes("image")) item.overrides.push("image");
   await item.save();
   res.json({ item });
 };
