@@ -169,7 +169,13 @@ const restaurantSchema = new Schema<IRestaurant>(
   },
   { timestamps: true },
 );
-
+restaurantSchema.pre(
+  ["find", "findOne", "countDocuments", "findOneAndUpdate", "updateOne", "updateMany", "deleteOne", "deleteMany"],
+  function () {
+    if (this.getOptions().includeBrand) return;
+    this.where({ isBrandMenu: { $ne: true } });
+  },
+);
 // At least one service must be offered
 restaurantSchema.pre("validate", function () {
   const { dineIn, takeaway, delivery } = this.services;
