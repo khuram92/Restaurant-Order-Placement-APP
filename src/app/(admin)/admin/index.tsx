@@ -47,7 +47,7 @@ export default function AdminDashboard() {
   const { user, signOut } = useAuth();
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ headerShown: false }} />
 
       {/* Olive top area */}

@@ -27,11 +27,11 @@ import type {
 } from "../../../../types/order";
 import { money } from "../../../../utils/menuFormat";
 import {
+  minutesUntil,
   NEXT_ACTION,
   nextOrderStatus,
   ORDER_STATUS_INFO,
   ORDER_TYPE_INFO,
-  minutesUntil,
   showsEta,
   stoppedLabel,
   timeAgo,
@@ -63,7 +63,8 @@ function OrderCard({
   const itemCount = order.items.reduce((s, i) => s + i.quantity, 0);
   const stopped = order.status === "rejected" || order.status === "cancelled";
   const isNew = order.status === "pending";
-  const minsLeft = showsEta(order) && order.readyBy ? minutesUntil(order.readyBy) : null;
+  const minsLeft =
+    showsEta(order) && order.readyBy ? minutesUntil(order.readyBy) : null;
   const overdue = minsLeft !== null && minsLeft < 0;
   const dueSoon = minsLeft !== null && minsLeft >= 0 && minsLeft <= 5;
 
@@ -138,7 +139,7 @@ function OrderCard({
             <Text className="ml-1 text-xs font-bold text-brand">Paid</Text>
           </View>
         )}
-                {overdue && (
+        {overdue && (
           <View
             className="flex-row items-center rounded-full px-2.5 py-1"
             style={{ backgroundColor: colors.danger }}>
@@ -153,7 +154,9 @@ function OrderCard({
             className="flex-row items-center rounded-full px-2.5 py-1"
             style={{ backgroundColor: "#fde8e6" }}>
             <Ionicons name="time" size={14} color={colors.danger} />
-            <Text className="ml-1 text-sm font-bold" style={{ color: colors.danger }}>
+            <Text
+              className="ml-1 text-sm font-bold"
+              style={{ color: colors.danger }}>
               {minsLeft! <= 1 ? "Due now" : `Due in ${minsLeft} min`}
             </Text>
           </View>
@@ -396,7 +399,7 @@ export default function ManagerOrdersScreen() {
   const seatsFree = seats ? Math.max(0, seats.capacity - seats.inUse) : 0;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ title: "Orders" }} />
 
       {/* Tabs */}
@@ -470,7 +473,7 @@ export default function ManagerOrdersScreen() {
             </Pressable>
           )}
         </View>
-       
+
         {!!seats && seats.capacity > 0 && !search && (
           <View
             className="mt-3 rounded-2xl bg-white px-4 py-3"

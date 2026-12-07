@@ -258,7 +258,7 @@ export default function ProfileScreen() {
   };
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       <ScrollView
         contentContainerStyle={{ paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}>

@@ -130,7 +130,7 @@ export default function HelpScreen() {
     );
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       <View className="bg-brand">
         <SafeAreaView edges={["top"]}>
           <View className="flex-row items-center gap-2 px-4 pb-5 pt-2">

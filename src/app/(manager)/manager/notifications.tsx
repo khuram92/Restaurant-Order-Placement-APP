@@ -46,7 +46,7 @@ function NotificationRow({
   const unread = !item.readAt;
   const cancelled = item.orderStatus === "cancelled";
   const isReview = item.type === "review";
-    const isBroadcast = item.type === "broadcast";
+  const isBroadcast = item.type === "broadcast";
   return (
     <Pressable
       onPress={onPress}
@@ -66,7 +66,7 @@ function NotificationRow({
               : colors.brandSoft,
         }}>
         <Ionicons
-                    name={
+          name={
             cancelled
               ? "close-circle"
               : isReview
@@ -100,7 +100,7 @@ function NotificationRow({
           numberOfLines={3}>
           {item.body}
         </Text>
-                {isBroadcast && (
+        {isBroadcast && (
           <View
             className="mt-2 flex-row items-center self-start rounded-full px-2 py-0.5"
             style={{ backgroundColor: colors.brandSoft }}>
@@ -248,7 +248,7 @@ export default function ManagerNotificationsScreen() {
   }, [items]);
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen
         options={{
           title: "Notifications",

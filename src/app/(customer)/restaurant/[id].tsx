@@ -614,9 +614,7 @@ export default function CustomerRestaurantScreen() {
 
   if (loading) {
     return (
-      <View
-        className="flex-1 items-center justify-center"
-        style={{ backgroundColor: colors.mist }}>
+      <View className="flex-1 items-center justify-center">
         <ActivityIndicator color={colors.brand} size="large" />
       </View>
     );
@@ -624,9 +622,7 @@ export default function CustomerRestaurantScreen() {
 
   if (error || !restaurant) {
     return (
-      <View
-        className="flex-1 items-center justify-center  "
-        style={{ backgroundColor: colors.mist }}>
+      <View className="flex-1 items-center justify-center  ">
         {backButton}
         <Ionicons name="alert-circle" size={44} color={colors.brandLight} />
         <Text className="mt-3 text-center text-brand-dark">
@@ -671,7 +667,7 @@ export default function CustomerRestaurantScreen() {
         : "Closed today";
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <ScrollView
         ref={scrollRef}
         showsVerticalScrollIndicator={false}

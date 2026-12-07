@@ -313,7 +313,7 @@ export default function ManagerDetailScreen() {
   const r = m.restaurantId;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       {header}
       <ScrollView
         contentContainerStyle={{

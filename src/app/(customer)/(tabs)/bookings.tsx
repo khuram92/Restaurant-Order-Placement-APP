@@ -280,7 +280,7 @@ export default function BookingsScreen() {
   };
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       {/* Header + tabs */}
       <View className=" bg-brand pb-4">
         <SafeAreaView edges={["top"]}>

@@ -1,7 +1,6 @@
 import { Stack, router } from "expo-router";
 import { Alert, View } from "react-native";
 import ManagerForm from "../../../../components/admin/ManagerForm";
-import { colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
 import { createManager } from "../../../../services/adminManagerApi";
 import type { ManagerInput } from "../../../../types/manager";
@@ -23,7 +22,6 @@ export default function NewManagerScreen() {
           [{ text: "OK", onPress: openDetails }],
         );
       } else {
-        
         Alert.alert(
           "Manager added — email not sent",
           `Give these login details to the manager yourself:\n\nEmail: ${res.manager.email}\nPassword: ${res.temporaryPassword}\n\nThis password won't be shown again.`,
@@ -36,7 +34,7 @@ export default function NewManagerScreen() {
   };
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ title: "New manager" }} />
       <ManagerForm
         submitLabel="Create manager"

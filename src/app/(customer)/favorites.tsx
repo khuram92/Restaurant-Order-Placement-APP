@@ -53,7 +53,7 @@ export default function FavoritesScreen() {
   const openNow = restaurants?.filter((r) => r.isOpenNow).length ?? 0;
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       <View className="bg-brand">
         <SafeAreaView edges={["top"]}>
           <View className="flex-row items-center gap-2 px-4 pb-5 pt-2">
@@ -108,7 +108,11 @@ export default function FavoritesScreen() {
               }
             />
           )}
-          contentContainerStyle={{ padding: 16, paddingBottom: 32, flexGrow: 1 }}
+          contentContainerStyle={{
+            padding: 16,
+            paddingBottom: 32,
+            flexGrow: 1,
+          }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}

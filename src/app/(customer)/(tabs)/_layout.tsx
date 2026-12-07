@@ -45,7 +45,8 @@ export default function CustomerTabsLayout() {
           shadowOffset: { width: 0, height: -4 },
           elevation: 12,
         },
-        sceneStyle: { backgroundColor: colors.mistDark },
+        sceneStyle: { backgroundColor: "transparent" },
+        
       }}>
       <Tabs.Screen
         name="index"

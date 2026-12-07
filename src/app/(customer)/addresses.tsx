@@ -60,7 +60,7 @@ export default function AddressesScreen() {
   const full = (list?.length ?? 0) >= MAX;
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       <View className="bg-brand">
         <SafeAreaView edges={["top"]}>
           <View className="flex-row items-center px-4 pb-5 pt-2">

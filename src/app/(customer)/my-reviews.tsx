@@ -173,7 +173,7 @@ export default function MyReviewsScreen() {
   const replies = data?.reviews.filter((r) => r.reply?.text).length ?? 0;
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       <View className=" bg-brand">
         <SafeAreaView edges={["top"]}>
           <View className="flex-row items-center px-4 pb-5 pt-2 gap-2">

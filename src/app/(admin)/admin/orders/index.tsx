@@ -27,6 +27,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cardShadow, colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
+import { useOrderEvents } from "../../../../lib/realtime";
 import {
   getOrderFilterRestaurants,
   listAllOrders,
@@ -46,7 +47,6 @@ import {
   ORDER_TYPE_INFO,
   timeAgo,
 } from "../../../../utils/orderFormat";
-import { useOrderEvents } from "../../../../lib/realtime";
 
 const TABS: { key: AdminOrderTab; label: string }[] = [
   { key: "all", label: "All" },
@@ -426,7 +426,7 @@ export default function AdminOrdersScreen() {
     !!filters.q;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ title: "All orders" }} />
 
       <View className="px-4 pt-4">
@@ -500,7 +500,7 @@ export default function AdminOrdersScreen() {
             onPress={() => setPickerOpen(true)}
           />
           {/* add "dineIn",  below if dine in needed*/}
-          {([ "takeaway", "delivery"] as OrderType[]).map((t) => (
+          {(["takeaway", "delivery"] as OrderType[]).map((t) => (
             <Chip
               key={t}
               icon={ORDER_TYPE_INFO[t].icon}

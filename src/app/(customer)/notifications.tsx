@@ -119,7 +119,11 @@ function NotificationRow({
                 <Text className="text-xs font-bold text-brand">
                   View {item.restaurantName ?? "restaurant"}
                 </Text>
-                <Ionicons name="chevron-forward" size={13} color={colors.brand} />
+                <Ionicons
+                  name="chevron-forward"
+                  size={13}
+                  color={colors.brand}
+                />
               </View>
             )}
           </View>
@@ -205,9 +209,12 @@ export default function NotificationsScreen() {
       setUnread((u) => Math.max(0, u - 1));
       markNotificationRead(item._id).catch(() => {});
     }
-        if (item.type === "broadcast") {
+    if (item.type === "broadcast") {
       if (item.restaurantId)
-        router.push({ pathname: "/restaurant/[id]", params: { id: item.restaurantId } });
+        router.push({
+          pathname: "/restaurant/[id]",
+          params: { id: item.restaurantId },
+        });
     } else if (item.orderId) {
       router.push({ pathname: "/order/[id]", params: { id: item.orderId } });
     }
@@ -262,7 +269,7 @@ export default function NotificationsScreen() {
   }, [items]);
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       <View className=" bg-brand">
         <SafeAreaView edges={["top"]}>
           <View className="flex-row items-center px-4 pb-5 pt-2 gap-2">

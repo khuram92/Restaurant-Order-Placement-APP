@@ -162,7 +162,7 @@ export default function AdminManagersScreen() {
   );
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen
         options={{
           title: "Managers",

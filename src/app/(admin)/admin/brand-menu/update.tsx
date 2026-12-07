@@ -13,7 +13,10 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cardShadow, colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
-import { applyBrandSync, previewBrandSync } from "../../../../services/adminBrandMenuApi";
+import {
+  applyBrandSync,
+  previewBrandSync,
+} from "../../../../services/adminBrandMenuApi";
 import { getOrderFilterRestaurants } from "../../../../services/adminOrderApi";
 import type { BranchSyncResult } from "../../../../types/brandMenu";
 import type { AdminOrderRestaurant } from "../../../../types/order";
@@ -22,7 +25,8 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function ResultCard({ r }: { r: BranchSyncResult }) {
   const nothing =
-    !r.error && r.categoriesAdded + r.itemsAdded + r.itemsUpdated + r.itemsRemoved === 0;
+    !r.error &&
+    r.categoriesAdded + r.itemsAdded + r.itemsUpdated + r.itemsRemoved === 0;
   return (
     <View className="mb-2 rounded-2xl bg-white p-4" style={cardShadow}>
       <Text className="text-base font-bold text-brand-dark">{r.name}</Text>
@@ -31,35 +35,49 @@ function ResultCard({ r }: { r: BranchSyncResult }) {
           Couldn't update: {r.error}
         </Text>
       ) : nothing ? (
-        <Text className="mt-1 text-sm text-brand-light">Already up to date</Text>
+        <Text className="mt-1 text-sm text-brand-light">
+          Already up to date
+        </Text>
       ) : (
         <View className="mt-1">
           {r.itemsAdded > 0 && (
             <Text className="text-sm text-brand-dark">
               ➕ {plural(r.itemsAdded, "new item")}
-              <Text className="text-brand-light"> · {r.examples.added.join(", ")}</Text>
+              <Text className="text-brand-light">
+                {" "}
+                · {r.examples.added.join(", ")}
+              </Text>
             </Text>
           )}
           {r.itemsUpdated > 0 && (
             <Text className="text-sm text-brand-dark">
               ✏️ {plural(r.itemsUpdated, "item")} updated
-              <Text className="text-brand-light"> · {r.examples.updated.join(", ")}</Text>
+              <Text className="text-brand-light">
+                {" "}
+                · {r.examples.updated.join(", ")}
+              </Text>
             </Text>
           )}
           {r.itemsRemoved > 0 && (
             <Text className="text-sm" style={{ color: colors.danger }}>
               🗑 {plural(r.itemsRemoved, "item")} removed
-              <Text className="text-brand-light"> · {r.examples.removed.join(", ")}</Text>
+              <Text className="text-brand-light">
+                {" "}
+                · {r.examples.removed.join(", ")}
+              </Text>
             </Text>
           )}
           {r.categoriesAdded > 0 && (
-            <Text className="text-sm text-brand-dark">📂 {plural(r.categoriesAdded, "new category")}</Text>
+            <Text className="text-sm text-brand-dark">
+              📂 {plural(r.categoriesAdded, "new category")}
+            </Text>
           )}
         </View>
       )}
       {r.itemsWithKeptChanges > 0 && (
         <Text className="mt-1 text-xs text-brand-light">
-          Keeps the manager's own changes on {plural(r.itemsWithKeptChanges, "item")}
+          Keeps the manager's own changes on{" "}
+          {plural(r.itemsWithKeptChanges, "item")}
         </Text>
       )}
     </View>
@@ -79,7 +97,9 @@ export default function UpdateBranchesScreen() {
   useEffect(() => {
     getOrderFilterRestaurants()
       .then(setBranches)
-      .catch((err) => Alert.alert("Couldn't load branches", getErrorMessage(err)));
+      .catch((err) =>
+        Alert.alert("Couldn't load branches", getErrorMessage(err)),
+      );
   }, []);
 
   // Any change to the choices makes the old preview out of date
@@ -115,7 +135,9 @@ export default function UpdateBranchesScreen() {
             setBusy("apply");
             try {
               const res = await applyBrandSync(input);
-              Alert.alert("Done", res.message, [{ text: "OK", onPress: () => router.back() }]);
+              Alert.alert("Done", res.message, [
+                { text: "OK", onPress: () => router.back() },
+              ]);
             } catch (err) {
               Alert.alert("Couldn't update", getErrorMessage(err));
             } finally {
@@ -128,7 +150,9 @@ export default function UpdateBranchesScreen() {
 
   if (!branches) {
     return (
-      <View className="flex-1 items-center justify-center" style={{ backgroundColor: colors.mist }}>
+      <View
+        className="flex-1 items-center justify-center"
+        style={{ backgroundColor: colors.mist }}>
         <Stack.Screen options={{ title: "Update to branches" }} />
         <ActivityIndicator color={colors.brand} size="large" />
       </View>
@@ -136,13 +160,19 @@ export default function UpdateBranchesScreen() {
   }
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ title: "Update to branches" }} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 110 }}>
+      <ScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingBottom: insets.bottom + 110,
+        }}>
         {/* Which branches */}
         <View className="rounded-3xl bg-white p-4" style={cardShadow}>
           <View className="flex-row items-center">
-            <Text className="flex-1 text-base font-bold text-brand-dark">All branches ({branches.length})</Text>
+            <Text className="flex-1 text-base font-bold text-brand-dark">
+              All branches ({branches.length})
+            </Text>
             <Switch
               value={all}
               onValueChange={setAll}
@@ -154,21 +184,37 @@ export default function UpdateBranchesScreen() {
             branches.map((b) => {
               const on = picked.includes(b._id);
               return (
-                <Pressable key={b._id} onPress={() => toggle(b._id)} className="mt-2 flex-row items-center py-2">
-                  <Ionicons name={on ? "checkbox" : "square-outline"} size={22} color={on ? colors.brand : colors.mistDark} />
-                  <Text className="ml-3 flex-1 text-base text-brand-dark">{b.name}</Text>
-                  {b.isActive === false && <Text className="text-xs text-brand-light">Inactive</Text>}
+                <Pressable
+                  key={b._id}
+                  onPress={() => toggle(b._id)}
+                  className="mt-2 flex-row items-center py-2">
+                  <Ionicons
+                    name={on ? "checkbox" : "square-outline"}
+                    size={22}
+                    color={on ? colors.brand : colors.mistDark}
+                  />
+                  <Text className="ml-3 flex-1 text-base text-brand-dark">
+                    {b.name}
+                  </Text>
+                  {b.isActive === false && (
+                    <Text className="text-xs text-brand-light">Inactive</Text>
+                  )}
                 </Pressable>
               );
             })}
         </View>
 
         {/* Deleted items */}
-        <View className="mt-3 flex-row items-center rounded-3xl bg-white p-4" style={cardShadow}>
+        <View
+          className="mt-3 flex-row items-center rounded-3xl bg-white p-4"
+          style={cardShadow}>
           <View className="flex-1 pr-3">
-            <Text className="text-base font-bold text-brand-dark">Remove deleted items</Text>
+            <Text className="text-base font-bold text-brand-dark">
+              Remove deleted items
+            </Text>
             <Text className="text-xs text-brand-light">
-              Items you deleted from the Brand Menu are removed from these branches too
+              Items you deleted from the Brand Menu are removed from these
+              branches too
             </Text>
           </View>
           <Switch
@@ -182,7 +228,9 @@ export default function UpdateBranchesScreen() {
         {/* Preview */}
         {preview && (
           <View className="mt-5">
-            <Text className="mb-2 text-xs font-bold uppercase tracking-wide text-brand-light">Preview</Text>
+            <Text className="mb-2 text-xs font-bold uppercase tracking-wide text-brand-light">
+              Preview
+            </Text>
             {preview.map((r) => (
               <ResultCard key={r.restaurantId} r={r} />
             ))}
@@ -193,7 +241,10 @@ export default function UpdateBranchesScreen() {
       {/* Bottom button: Preview first, then Update */}
       <View
         className="absolute bottom-0 left-0 right-0 px-4 pt-3"
-        style={{ paddingBottom: insets.bottom + 12, backgroundColor: colors.mist }}>
+        style={{
+          paddingBottom: insets.bottom + 12,
+          backgroundColor: colors.mist,
+        }}>
         <Pressable
           onPress={preview ? apply : runPreview}
           disabled={!canRun}

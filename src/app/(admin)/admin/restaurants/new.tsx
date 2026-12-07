@@ -46,7 +46,7 @@ export default function NewRestaurantScreen() {
   };
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen
         options={{
           title: "New restaurant",
@@ -60,4 +60,3 @@ export default function NewRestaurantScreen() {
     </View>
   );
 }
- 

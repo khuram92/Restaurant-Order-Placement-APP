@@ -36,7 +36,7 @@ import { ADDRESS_LABEL_INFO, addressTitle } from "../../utils/addressFormat";
 import { deliveryFeeFor } from "../../utils/deliveryFee";
 import { distanceKm, formatKm } from "../../utils/geo";
 import { money } from "../../utils/menuFormat";
-import { ORDER_TYPE_INFO,ORDERABLE_TYPES } from "../../utils/orderFormat";
+import { ORDER_TYPE_INFO, ORDERABLE_TYPES } from "../../utils/orderFormat";
 
 const PK_PHONE = /^03\d{9}$/;
 const TYPE_HINT: Record<OrderType, string> = {
@@ -123,9 +123,7 @@ export default function CheckoutScreen() {
   const { user } = useAuth();
   const { restaurant, lines, subtotal, clear } = useCart();
 
-   const available = ORDERABLE_TYPES.filter(
-    (t) => restaurant?.services[t],
-  );
+  const available = ORDERABLE_TYPES.filter((t) => restaurant?.services[t]);
   const [type, setType] = useState<OrderType>(available[0] ?? "takeaway");
 
   // Delivery
@@ -241,9 +239,7 @@ export default function CheckoutScreen() {
 
   if (!restaurant || lines.length === 0) {
     return (
-      <View
-        className="flex-1 items-center justify-center px-8"
-        style={{ backgroundColor: colors.mist }}>
+      <View className="flex-1 items-center justify-center px-8">
         <Ionicons name="cart" size={44} color={colors.brandLight} />
         <Text className="mt-3 text-center text-brand-dark">
           Your cart is empty
@@ -387,7 +383,7 @@ export default function CheckoutScreen() {
   };
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       {/* Header */}
       <View style={{ backgroundColor: colors.brand }}>
         <SafeAreaView edges={["top"]}>

@@ -73,7 +73,6 @@ const statusMessage = (o: Order): string => {
   }
 };
 
-
 function Card({
   title,
   icon,
@@ -209,7 +208,6 @@ function StepBar({ order }: { order: Order }) {
     </View>
   );
 }
-
 
 function Timeline({ order }: { order: Order }) {
   const stopped = order.status === "rejected" || order.status === "cancelled";
@@ -424,7 +422,7 @@ export default function OrderScreen() {
   // ---------- Loading / error ----------
   if (loading || error || !order) {
     return (
-      <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+      <View className="flex-1">
         <View style={{ backgroundColor: colors.brand }}>
           <SafeAreaView edges={["top"]}>
             <View className="flex-row items-center px-4 pb-4 pt-2">
@@ -483,7 +481,7 @@ export default function OrderScreen() {
     o.updatedAt;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <ScrollView
         contentContainerStyle={{
           paddingBottom:

@@ -253,7 +253,7 @@ export default function ManagerRestaurantScreen() {
     .join(", ");
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       {header}
       <ScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}

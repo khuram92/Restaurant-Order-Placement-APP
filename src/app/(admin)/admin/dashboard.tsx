@@ -66,7 +66,7 @@ export default function AdminStatsDashboard() {
   const p = stats?.platform;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ title: "Platform dashboard" }} />
 
       <ScrollView

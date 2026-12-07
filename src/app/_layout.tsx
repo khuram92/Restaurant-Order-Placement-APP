@@ -1,16 +1,27 @@
-import { SplashScreen, Stack, router, useSegments } from "expo-router";
+import {
+  DefaultTheme,
+  SplashScreen,
+  Stack,
+  ThemeProvider,
+  router,
+  useSegments,
+} from "expo-router";
 import { useEffect } from "react";
 import { LogBox } from "react-native";
 import "../../global.css";
-
 import OfflineBanner from "../components/OfflineBanner";
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import { CartProvider } from "../context/CartContext";
 import { usePushNotifications } from "../hooks/usePushNotifications";
 import { useRealtime } from "../hooks/useRealtime";
 import { Sentry, setSentryUser } from "../lib/sentry";
+import AppBackground from "../components/AppBackground";
 
 LogBox.ignoreLogs(["ImageBackground is deprecated"]);
+const TRANSPARENT_THEME = {
+  ...DefaultTheme,
+  colors: { ...DefaultTheme.colors, background: "transparent" },
+};
 SplashScreen.preventAutoHideAsync();
 
 function SplashScreenController() {
@@ -70,7 +81,11 @@ function RootNavigator() {
   ]);
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+     <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: "transparent" },
+      }}>
       {/* Super Admin */}
       <Stack.Protected guard={isSuperAdmin}>
         <Stack.Screen name="(admin)" />
@@ -106,13 +121,17 @@ function RootNavigator() {
 
 function RootLayout() {
   return (
-    <AuthProvider>
-      <CartProvider>
-        <SplashScreenController />
-        <RootNavigator />
-        <OfflineBanner />
-      </CartProvider>
-    </AuthProvider>
+    <ThemeProvider value={TRANSPARENT_THEME}>
+      <AppBackground>
+        <AuthProvider>
+          <CartProvider>
+            <SplashScreenController />
+            <RootNavigator />
+            <OfflineBanner />
+          </CartProvider>
+        </AuthProvider>
+      </AppBackground>
+    </ThemeProvider>
   );
 }
 

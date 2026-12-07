@@ -163,7 +163,7 @@ export default function AdminOrderDetailScreen() {
   const customerPhone = o.delivery?.phone ?? o.customerPhone;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ title: `#${o.orderNumber}` }} />
 
       <ScrollView

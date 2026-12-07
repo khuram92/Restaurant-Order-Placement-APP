@@ -117,7 +117,7 @@ export default function BroadcastsScreen() {
   const left = data?.remainingToday ?? 0;
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       <Stack.Screen options={{ title: "Broadcasts" }} />
 
       {loading ? (

@@ -317,7 +317,7 @@ export default function RestaurantDetailScreen() {
     .join(", ");
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       {header}
       <ScrollView
         contentContainerStyle={{ paddingBottom: 32 + insets.bottom }}

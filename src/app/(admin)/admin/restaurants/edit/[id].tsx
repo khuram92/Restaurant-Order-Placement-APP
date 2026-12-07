@@ -101,7 +101,7 @@ export default function EditRestaurantScreen() {
   }
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       {header}
       <RestaurantForm
         initialValues={restaurantToValues(restaurant)}

@@ -1,10 +1,9 @@
-import AvatarPicker from "@/components/AvatarPicker";
 import { Ionicons } from "@expo/vector-icons";
 import DateTimePicker, {
   type DateTimePickerEvent,
 } from "@react-native-community/datetimepicker";
-import * as ImagePicker from "expo-image-picker";
 import { Image } from "expo-image";
+import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import { useState, type ComponentProps } from "react";
 import {
@@ -283,7 +282,7 @@ export default function EditProfileScreen() {
   };
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       {/* Header */}
       <View className="bg-brand">
         <SafeAreaView edges={["top"]}>
@@ -317,11 +316,23 @@ export default function EditProfileScreen() {
             <Pressable onPress={openPhotoOptions} disabled={saving}>
               <View
                 className="h-28 w-28 items-center justify-center overflow-hidden rounded-full border-4"
-                style={[cardShadow, { borderColor: newPhoto ? colors.brand : colors.white, backgroundColor: colors.brandSoft }]}>
+                style={[
+                  cardShadow,
+                  {
+                    borderColor: newPhoto ? colors.brand : colors.white,
+                    backgroundColor: colors.brandSoft,
+                  },
+                ]}>
                 {shownPhoto ? (
-                  <Image source={{ uri: shownPhoto }} style={{ width: "100%", height: "100%" }} contentFit="cover" />
+                  <Image
+                    source={{ uri: shownPhoto }}
+                    style={{ width: "100%", height: "100%" }}
+                    contentFit="cover"
+                  />
                 ) : initials ? (
-                  <Text className="text-3xl font-extrabold text-brand">{initials}</Text>
+                  <Text className="text-3xl font-extrabold text-brand">
+                    {initials}
+                  </Text>
                 ) : (
                   <Ionicons name="person" size={44} color={colors.brandLight} />
                 )}
@@ -334,7 +345,11 @@ export default function EditProfileScreen() {
             </Pressable>
             <Pressable onPress={openPhotoOptions} disabled={saving} hitSlop={6}>
               <Text className="mt-3 text-sm font-bold text-brand">
-                {newPhoto ? "New photo · tap Save to keep it" : shownPhoto ? "Change photo" : "Add photo"}
+                {newPhoto
+                  ? "New photo · tap Save to keep it"
+                  : shownPhoto
+                    ? "Change photo"
+                    : "Add photo"}
               </Text>
             </Pressable>
           </View>

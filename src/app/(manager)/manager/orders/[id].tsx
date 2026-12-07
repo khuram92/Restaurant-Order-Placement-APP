@@ -20,6 +20,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import PrepTimeSheet from "../../../../components/manager/PrepTimeSheet";
 import RejectSheet from "../../../../components/manager/RejectSheet";
 import { cardShadow, colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
@@ -45,8 +46,6 @@ import {
   stoppedLabel,
   timeAgo,
 } from "../../../../utils/orderFormat";
-import PrepTimeSheet from "../../../../components/manager/PrepTimeSheet";
-
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
@@ -144,7 +143,7 @@ export default function ManagerOrderDetailScreen() {
   const [busy, setBusy] = useState(false);
   const [rejecting, setRejecting] = useState(false);
   const [accepting, setAccepting] = useState(false);
-  const [, setTick] = useState(0); 
+  const [, setTick] = useState(0);
 
   const load = useCallback(async () => {
     setError("");
@@ -172,7 +171,7 @@ export default function ManagerOrderDetailScreen() {
     return () => clearInterval(timer);
   }, [running, load]);
 
-const counting = !!order && showsEta(order);
+  const counting = !!order && showsEta(order);
   useEffect(() => {
     if (!counting) return;
     const t = setInterval(() => setTick((n) => n + 1), 30000);
@@ -191,7 +190,11 @@ const counting = !!order && showsEta(order);
     }
   };
 
-  const changeStatus = async (status: OrderStatus, reason?: string, prepMinutes?: number) => {
+  const changeStatus = async (
+    status: OrderStatus,
+    reason?: string,
+    prepMinutes?: number,
+  ) => {
     if (!order) return;
     setBusy(true);
     try {
@@ -297,7 +300,7 @@ const counting = !!order && showsEta(order);
   const showBar = isNew || !!action;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ title: `#${o.orderNumber}` }} />
 
       <ScrollView
@@ -342,23 +345,34 @@ const counting = !!order && showsEta(order);
             </Text>
           </View>
         </View>
-        
-      {showsEta(o) && o.readyBy && (
+
+        {showsEta(o) && o.readyBy && (
           <View className="mb-4 rounded-3xl bg-white p-4" style={cardShadow}>
             <View className="flex-row items-center">
-              <View className="h-11 w-11 items-center justify-center rounded-2xl" style={{ backgroundColor: colors.brandSoft }}>
+              <View
+                className="h-11 w-11 items-center justify-center rounded-2xl"
+                style={{ backgroundColor: colors.brandSoft }}>
                 <Ionicons name="time" size={22} color={colors.brand} />
               </View>
               <View className="ml-3 flex-1">
-                <Text className="text-lg font-extrabold text-brand-dark">Ready by {clockTime(o.readyBy)}</Text>
+                <Text className="text-lg font-extrabold text-brand-dark">
+                  Ready by {clockTime(o.readyBy)}
+                </Text>
                 <Text
                   className="text-sm font-semibold"
-                  style={{ color: minutesUntil(o.readyBy) < -2 ? colors.danger : colors.brandLight }}>
+                  style={{
+                    color:
+                      minutesUntil(o.readyBy) < -2
+                        ? colors.danger
+                        : colors.brandLight,
+                  }}>
                   {etaLeftText(o.readyBy)}
                 </Text>
               </View>
             </View>
-            <Text className="mb-2 mt-3 text-sm font-semibold text-brand-light">Running late? Tell the customer:</Text>
+            <Text className="mb-2 mt-3 text-sm font-semibold text-brand-light">
+              Running late? Tell the customer:
+            </Text>
             <View className="flex-row gap-2">
               {[5, 10, 15].map((m) => (
                 <Pressable
@@ -366,7 +380,10 @@ const counting = !!order && showsEta(order);
                   onPress={() => addTime(m)}
                   disabled={busy}
                   className="flex-1 items-center rounded-xl py-2"
-                  style={{ backgroundColor: colors.mistLight, opacity: busy ? 0.5 : 1 }}>
+                  style={{
+                    backgroundColor: colors.mistLight,
+                    opacity: busy ? 0.5 : 1,
+                  }}>
                   <Text className="font-bold text-brand">+{m} min</Text>
                 </Pressable>
               ))}
@@ -766,7 +783,7 @@ const counting = !!order && showsEta(order);
           )}
         </View>
       )}
-       <PrepTimeSheet
+      <PrepTimeSheet
         order={accepting ? o : null}
         onClose={() => setAccepting(false)}
         onConfirm={async (minutes) => {

@@ -37,7 +37,7 @@ export default function EditManagerScreen() {
   };
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen options={{ title: "Edit manager" }} />
       {error ? (
         <View className="flex-1 items-center justify-center px-8">

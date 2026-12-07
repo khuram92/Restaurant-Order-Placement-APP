@@ -166,7 +166,7 @@ export default function CustomerHome() {
   const filtered = !!debouncedSearch || !!service;
 
   return (
-    <View className="flex-1 bg-mist">
+    <View className="flex-1">
       <View className="bg-brand">
         <SafeAreaView edges={["top"]}>
           <View className="px-4 pb-8 ">

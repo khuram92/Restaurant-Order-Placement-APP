@@ -136,7 +136,7 @@ export default function CartScreen() {
     : 0;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       {/* Header */}
       <View style={{ backgroundColor: colors.brand }}>
         <SafeAreaView edges={["top"]}>

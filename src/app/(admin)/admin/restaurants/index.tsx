@@ -204,7 +204,7 @@ export default function AdminRestaurantsScreen() {
   };
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.mist }}>
+    <View className="flex-1">
       <Stack.Screen
         options={{
           title: "Restaurants",
