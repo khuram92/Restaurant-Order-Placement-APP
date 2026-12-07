@@ -278,9 +278,7 @@ export default function RestaurantDetailScreen() {
 
   if (loading) {
     return (
-      <View
-        className="flex-1 items-center justify-center"
-        style={{ backgroundColor: colors.mist }}>
+      <View className="flex-1 items-center justify-center">
         {header}
         <ActivityIndicator size="large" color={colors.brand} />
       </View>
@@ -462,7 +460,7 @@ export default function RestaurantDetailScreen() {
           <Card title="Services" icon="grid">
             <View className="flex-row gap-2">
               {/* <ServiceBadge
-                icon="restaurant"
+                icon="cafe"
                 label="Dine-in"
                 on={r.services.dineIn}
               /> */}

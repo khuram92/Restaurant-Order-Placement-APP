@@ -150,9 +150,7 @@ export default function UpdateBranchesScreen() {
 
   if (!branches) {
     return (
-      <View
-        className="flex-1 items-center justify-center"
-        style={{ backgroundColor: colors.mist }}>
+      <View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ title: "Update to branches" }} />
         <ActivityIndicator color={colors.brand} size="large" />
       </View>

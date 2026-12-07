@@ -179,7 +179,7 @@ export default function AdminStatsDashboard() {
               </Text>
               <View className="mb-4 flex-row gap-3">
                 <StatTile
-                  icon="restaurant"
+                  icon="cafe"
                   label="Restaurants"
                   value={String(p.activeRestaurants)}
                   hint={`${p.restaurants} total`}

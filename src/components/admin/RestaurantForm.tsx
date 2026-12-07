@@ -912,13 +912,13 @@ export default function RestaurantForm({
 
         {/* 3. Services */}
         <Section title="Services" subtitle="Turn on at least one">
-          <ToggleRow
-            icon="restaurant"
+          {/* <ToggleRow
+            icon="cafe"
             label="Dine-in"
             description="Order ahead and reserve seats"
             value={values.services.dineIn}
             onChange={(v) => setService("dineIn", v)}
-          />
+          /> */}
           <ToggleRow
             icon="bag-handle"
             label="Takeaway"

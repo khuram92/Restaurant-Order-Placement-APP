@@ -140,7 +140,7 @@ export default function FavoritesScreen() {
                 onPress={() => router.navigate("/")}
                 className="mt-5 flex-row items-center rounded-2xl px-5 py-3"
                 style={{ backgroundColor: colors.brand }}>
-                <Ionicons name="restaurant" size={16} color={colors.white} />
+                <Ionicons name="cafe" size={16} color={colors.white} />
                 <Text className="ml-1.5 font-bold text-white">
                   Browse restaurants
                 </Text>

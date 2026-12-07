@@ -124,7 +124,6 @@ function ItemRow({
               style={{ marginLeft: 4 }}
             />
           ))}
-          
         </View>
         <Text className="mt-0.5 text-sm font-semibold text-brand">
           {itemPriceText(item)}
@@ -408,7 +407,7 @@ export default function MenuEditor({ menuApi, onOpenItem }: Props) {
                           className="mr-1.5 flex-row items-center rounded-full px-2 py-0.5"
                           style={{ backgroundColor: colors.brandSoft }}>
                           <Ionicons
-                            name="restaurant"
+                            name="cafe"
                             size={10}
                             color={colors.brand}
                           />

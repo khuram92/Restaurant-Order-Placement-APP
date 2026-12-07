@@ -324,7 +324,7 @@ export default function AdminRestaurantsScreen() {
               <View
                 className="h-16 w-16 items-center justify-center rounded-2xl"
                 style={{ backgroundColor: colors.brandSoft }}>
-                <Ionicons name="restaurant" size={30} color={colors.brand} />
+                <Ionicons name="cafe" size={30} color={colors.brand} />
               </View>
               <Text className="mt-3 text-base font-semibold text-brand-dark">
                 {debouncedSearch || status !== "all"

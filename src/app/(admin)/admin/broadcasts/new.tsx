@@ -36,7 +36,7 @@ const AUDIENCES: { key: BroadcastAudience; label: string; icon: IconName }[] = [
   { key: "everyone", label: "Everyone", icon: "globe" },
   { key: "customers", label: "Customers", icon: "people" },
   { key: "managers", label: "Managers", icon: "briefcase" },
-  { key: "restaurants", label: "By restaurant", icon: "restaurant" },
+  { key: "restaurants", label: "By restaurant", icon: "cafe" },
 ];
 
 const TARGETS: { key: RestaurantTarget; label: string }[] = [
@@ -159,7 +159,7 @@ function RestaurantPicker({
                     contentFit="cover"
                   />
                 ) : (
-                  <Ionicons name="restaurant" size={18} color={colors.brand} />
+                  <Ionicons name="cafe" size={18} color={colors.brand} />
                 )}
               </View>
               <Text
@@ -328,7 +328,7 @@ export default function NewBroadcastScreen() {
             <Pressable
               onPress={() => setPicker("audience")}
               className="flex-row items-center p-2 rounded-full bg-mist">
-              <Ionicons name="restaurant" size={18} color={colors.brand} />
+              <Ionicons name="cafe" size={18} color={colors.brand} />
               <Text
                 className="ml-2 flex-1 text-sm font-semibold text-brand-dark"
                 numberOfLines={2}>

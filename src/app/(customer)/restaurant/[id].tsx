@@ -80,7 +80,7 @@ const formatTime = (time: string) => {
 const money = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
 
 const SERVICES: { key: ServiceKey; label: string; icon: IconName }[] = [
-  // { key: "dineIn", label: "Dine-in", icon: "restaurant" },
+  // { key: "dineIn", label: "Dine-in", icon: "cafe" },
   { key: "takeaway", label: "Takeaway", icon: "bag-handle" },
   { key: "delivery", label: "Delivery", icon: "bicycle" },
 ];
@@ -699,11 +699,7 @@ export default function CustomerRestaurantScreen() {
               />
             ) : (
               <View className="flex-1 items-center justify-center">
-                <Ionicons
-                  name="restaurant"
-                  size={52}
-                  color={colors.brandLight}
-                />
+                <Ionicons name="cafe" size={52} color={colors.brandLight} />
               </View>
             )}
           </View>

@@ -130,7 +130,7 @@ function RestaurantMiniCard({
             contentFit="cover"
           />
         ) : (
-          <Ionicons name="restaurant" size={22} color={colors.brand} />
+          <Ionicons name="cafe" size={22} color={colors.brand} />
         )}
       </View>
       <View className="ml-2 flex-1 ">

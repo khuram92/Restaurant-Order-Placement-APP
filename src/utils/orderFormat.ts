@@ -8,7 +8,7 @@ export const ORDER_TYPE_INFO: Record<
   OrderType,
   { label: string; icon: IconName }
 > = {
-  dineIn: { label: "Dine-in", icon: "restaurant" },
+  dineIn: { label: "Dine-in", icon: "cafe" },
   takeaway: { label: "Takeaway", icon: "bag-handle" },
   delivery: { label: "Delivery", icon: "bicycle" },
 };
@@ -23,7 +23,7 @@ export const ORDER_STATUS_INFO: Record<
   preparing: { label: "Being prepared", icon: "flame" },
   ready: { label: "Ready", icon: "notifications" },
   outForDelivery: { label: "On the way", icon: "bicycle" },
-  served: { label: "Served", icon: "restaurant" },
+  served: { label: "Served", icon: "cafe" },
   completed: { label: "Completed", icon: "trophy" },
   cancelled: { label: "Cancelled", icon: "ban" },
 };
@@ -61,7 +61,7 @@ export const NEXT_ACTION: Partial<
   preparing: { label: "Start preparing", icon: "flame" },
   ready: { label: "Mark ready", icon: "notifications" },
   outForDelivery: { label: "Send with rider", icon: "bicycle" },
-  served: { label: "Mark served", icon: "restaurant" },
+  served: { label: "Mark served", icon: "cafe" },
   completed: { label: "Complete", icon: "trophy" },
 };
 
@@ -102,15 +102,16 @@ export const stoppedLabel = (
 };
 
 export const clockTime = (iso: string) =>
-  new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  new Date(iso).toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+  });
 
-
-export const minutesUntil = (iso: string) => Math.ceil((new Date(iso).getTime() - Date.now()) / 60_000);
-
+export const minutesUntil = (iso: string) =>
+  Math.ceil((new Date(iso).getTime() - Date.now()) / 60_000);
 
 export const showsEta = (o: { status: string; readyBy?: string }) =>
   !!o.readyBy && (o.status === "accepted" || o.status === "preparing");
-
 
 export const etaLeftText = (iso: string) => {
   const left = minutesUntil(iso);

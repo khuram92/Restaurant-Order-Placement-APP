@@ -34,7 +34,7 @@ import type { CustomerRestaurant, ServiceKey } from "../../../types/restaurant";
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
 const SERVICES: { key: ServiceKey; label: string; icon: IconName }[] = [
-  // { key: "dineIn", label: "Dine-in", icon: "restaurant" },
+  // { key: "dineIn", label: "Dine-in", icon: "cafe" },
   { key: "takeaway", label: "Takeaway", icon: "bag-handle" },
   { key: "delivery", label: "Delivery", icon: "bicycle" },
 ];
@@ -370,7 +370,7 @@ export default function CustomerHome() {
                       ? "navigate"
                       : filtered
                         ? "search"
-                        : "restaurant"
+                        : "cafe"
                   }
                   size={30}
                   color={colors.brand}

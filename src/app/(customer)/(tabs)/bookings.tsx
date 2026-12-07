@@ -383,7 +383,7 @@ export default function BookingsScreen() {
             <View className="flex-1 items-center justify-center py-16">
               <View className="h-20 w-20 items-center justify-center rounded-full bg-white">
                 <Ionicons
-                  name={tab === "active" ? "restaurant" : "receipt"}
+                  name={tab === "active" ? "cafe" : "receipt"}
                   size={34}
                   color={colors.brandLight}
                 />

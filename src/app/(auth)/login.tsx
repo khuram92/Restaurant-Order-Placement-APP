@@ -109,7 +109,7 @@ export default function LoginScreen() {
                 backgroundColor: colors.brand,
                 ...shadow(0.35, 22, 10),
               }}>
-              <Ionicons name="restaurant" size={44} color={colors.white} />
+              <Ionicons name="cafe" size={44} color={colors.white} />
             </View>
             <Text className="mt-5 text-3xl font-extrabold text-brand-dark">
               Welcome to DailyBrew

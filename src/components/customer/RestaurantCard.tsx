@@ -14,7 +14,7 @@ import RatingBadge from "./RatingBadge";
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
 const SERVICES: { key: ServiceKey; label: string; icon: IconName }[] = [
-  // { key: "dineIn", label: "Dine-in", icon: "restaurant" },
+  // { key: "dineIn", label: "Dine-in", icon: "cafe" },
   { key: "takeaway", label: "Takeaway", icon: "bag-handle" },
   { key: "delivery", label: "Delivery", icon: "bicycle" },
 ];
@@ -45,7 +45,7 @@ export default function RestaurantCard({
           />
         ) : (
           <View className="flex-1 items-center justify-center">
-            <Ionicons name="restaurant" size={40} color={colors.brandLight} />
+            <Ionicons name="cafe" size={40} color={colors.brandLight} />
           </View>
         )}
 
@@ -119,7 +119,7 @@ export default function RestaurantCard({
           <View
             className="mt-2 flex-row items-center self-start rounded-xl px-2.5 py-1.5"
             style={{ backgroundColor: colors.brandSoft }}>
-            <Ionicons name="restaurant" size={13} color={colors.brand} />
+            <Ionicons name="cafe" size={13} color={colors.brand} />
             <Text
               className="ml-1.5 flex-shrink text-sm text-brand-dark"
               numberOfLines={1}>

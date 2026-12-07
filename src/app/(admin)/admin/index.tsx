@@ -50,7 +50,7 @@ export default function AdminDashboard() {
     <View className="flex-1">
       <Stack.Screen options={{ headerShown: false }} />
 
-     {/* Brown top area */}
+      {/* Brown top area */}
       <View
         style={{
           backgroundColor: colors.brand,
@@ -107,7 +107,7 @@ export default function AdminDashboard() {
         </Text>
 
         <MenuCard
-          icon="restaurant"
+          icon="cafe"
           title="Restaurants"
           subtitle="Create, edit and activate restaurants"
           onPress={() => router.push("/admin/restaurants")}
