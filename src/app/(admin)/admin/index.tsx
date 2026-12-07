@@ -110,6 +110,12 @@ export default function AdminDashboard() {
           onPress={() => router.push("/admin/restaurants")}
         />
         <MenuCard
+          icon="book"
+          title="Brand Menu"
+          subtitle="One menu for all branches, update them in one tap"
+          onPress={() => router.push("/admin/brand-menu")}
+        />
+        <MenuCard
           icon="people"
           title="Managers"
           subtitle="Add managers and assign them to restaurants"
