@@ -25,6 +25,7 @@ import menuRoutes from "./menu.routes.js"
 import { getAdminStats } from "../controllers/adminStats.controller.js";
 import { getAnyOrder, listAllOrders, orderFilterRestaurants } from "../controllers/adminOrder.controller.js";
 import { listBroadcasts, previewBroadcast, sendBroadcast } from "../controllers/adminBroadcast.controller.js";
+import { applyBrandSync, getBrandMenu, previewBrandSync } from "../controllers/adminBrandMenu.controller.js";
 
 const router = Router();
 
@@ -49,6 +50,10 @@ router.delete("/restaurants/:id", deleteRestaurant);
 router.post("/broadcasts/preview", previewBroadcast);
 router.post("/broadcasts", sendBroadcast);
 router.get("/broadcasts", listBroadcasts);
+// Brand Menu (one menu for all branches → "Update to branches")
+router.get("/brand-menu", getBrandMenu);
+router.post("/brand-menu/preview", previewBrandSync);
+router.post("/brand-menu/apply", applyBrandSync);
 // Menu of any restaurant
 router.use("/restaurants/:restaurantId/menu", adminMenuAccess, menuRoutes);
 // Managers ("restaurant-options" must come before "/:id")
