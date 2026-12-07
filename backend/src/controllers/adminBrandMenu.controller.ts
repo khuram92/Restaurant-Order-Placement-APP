@@ -53,41 +53,41 @@ export const previewBrandSync = async (req: Request, res: Response) => {
   res.json({ results });
 };
 
-// One update at a time, so two taps can't create items twice
+
 let syncing = false;
 
-// /** POST /api/admin/brand-menu/apply: copy the Brand Menu into the branches */
-// export const applyBrandSync = async (req: Request, res: Response) => {
-//   const parsed = brandSyncSchema.safeParse(req.body ?? {});
-//   if (!parsed.success) return res.status(400).json({ message: firstIssue(parsed.error) });
-//   if (syncing) {
-//     return res.status(409).json({ message: "An update is already running. Try again in a moment." });
-//   }
+/** POST /api/admin/brand-menu/apply: copy the Brand Menu into the branches */
+export const applyBrandSync = async (req: Request, res: Response) => {
+  const parsed = brandSyncSchema.safeParse(req.body ?? {});
+  if (!parsed.success) return res.status(400).json({ message: firstIssue(parsed.error) });
+  if (syncing) {
+    return res.status(409).json({ message: "An update is already running. Try again in a moment." });
+  }
 
-//   syncing = true;
-//   try {
-//     const brand = await getOrCreateBrand();
-//     const results = await syncBrandMenu({
-//       brandId: brand.id,
-//       branchIds: await branchIdsFor(parsed.data.all, parsed.data.branchIds),
-//       removeMissing: parsed.data.removeMissing,
-//       dryRun: false,
-//     });
-//     const failed = results.filter((r) => r.error);
-//     if (failed.length) {
-//       Sentry.captureMessage(`Brand menu update failed for ${failed.length} branch(es)`, {
-//         level: "warning",
-//         extra: { failed },
-//       });
-//     }
-//     res.json({
-//       message:
-//         failed.length === 0
-//           ? `Menu updated in ${results.length} branch${results.length === 1 ? "" : "es"}`
-//           : `Updated ${results.length - failed.length} of ${results.length} branches`,
-//       results,
-//     });
-//   } finally {
-//     syncing = false;
-//   }
-// };
+  syncing = true;
+  try {
+    const brand = await getOrCreateBrand();
+    const results = await syncBrandMenu({
+      brandId: brand.id,
+      branchIds: await branchIdsFor(parsed.data.all, parsed.data.branchIds),
+      removeMissing: parsed.data.removeMissing,
+      dryRun: false,
+    });
+    const failed = results.filter((r) => r.error);
+    if (failed.length) {
+      Sentry.captureMessage(`Brand menu update failed for ${failed.length} branch(es)`, {
+        level: "warning",
+        extra: { failed },
+      });
+    }
+    res.json({
+      message:
+        failed.length === 0
+          ? `Menu updated in ${results.length} branch${results.length === 1 ? "" : "es"}`
+          : `Updated ${results.length - failed.length} of ${results.length} branches`,
+      results,
+    });
+  } finally {
+    syncing = false;
+  }
+};
