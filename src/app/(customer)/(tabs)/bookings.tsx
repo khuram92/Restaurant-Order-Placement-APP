@@ -381,11 +381,11 @@ export default function BookingsScreen() {
           }
           ListEmptyComponent={
             <View className="flex-1 items-center justify-center py-16">
-              <View className="h-20 w-20 items-center justify-center rounded-full bg-white">
+              <View className="h-20 w-20 items-center justify-center rounded-full bg-brand">
                 <Ionicons
                   name={tab === "active" ? "cafe" : "receipt"}
                   size={34}
-                  color={colors.brandLight}
+                  color={colors.white}
                 />
               </View>
               <Text className="mt-4 text-base font-bold text-brand-dark">

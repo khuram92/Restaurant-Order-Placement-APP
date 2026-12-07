@@ -74,7 +74,7 @@ const CUISINE_SUGGESTIONS = [
   "Fast Food",
   "Pizza",
   "Desserts",
-  "Cafe",
+  "cafe",
   "Seafood",
 ];
 const MAX_CUISINES = 10;
