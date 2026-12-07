@@ -53,7 +53,7 @@ export default function NewRestaurantScreen() {
           headerStyle: { backgroundColor: colors.brand },
           headerTintColor: colors.white,
           headerTitleStyle: { fontWeight: "700", color: colors.white },
-          contentStyle: { backgroundColor: colors.mist },
+          contentStyle: { backgroundColor: "transparent" },
         }}
       />
       <RestaurantForm submitLabel="Create restaurant" onSubmit={handleCreate} />

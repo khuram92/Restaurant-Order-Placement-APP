@@ -11,7 +11,7 @@ export default function AdminLayout() {
         headerTintColor: colors.white,
         headerTitleStyle: { fontWeight: "700", color: colors.white },
         headerShadowVisible: false,
-        contentStyle: { backgroundColor: colors.mist },
+        contentStyle: { backgroundColor: "transparent" },
       }}
     />
   );

@@ -287,7 +287,7 @@ export default function NewBroadcastScreen() {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
-      className="flex-1 bg-mist">
+      className="flex-1">
       <Stack.Screen options={{ title: "New broadcast" }} />
 
       <ScrollView

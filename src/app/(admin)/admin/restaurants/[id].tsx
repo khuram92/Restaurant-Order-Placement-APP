@@ -256,7 +256,7 @@ export default function RestaurantDetailScreen() {
         headerStyle: { backgroundColor: colors.brand },
         headerTintColor: colors.white,
         headerTitleStyle: { fontWeight: "700", color: colors.white },
-        contentStyle: { backgroundColor: colors.mist },
+        contentStyle: { backgroundColor: "transparent" },
         headerRight: () =>
           restaurant ? (
             <Pressable
@@ -289,9 +289,7 @@ export default function RestaurantDetailScreen() {
 
   if (error || !restaurant) {
     return (
-      <View
-        className="flex-1 items-center justify-center px-8"
-        style={{ backgroundColor: colors.mist }}>
+      <View className="flex-1 items-center justify-center px-8">
         {header}
         <Ionicons name="alert-circle" size={44} color={colors.brandLight} />
         <Text className="mt-3 text-center text-brand-dark">

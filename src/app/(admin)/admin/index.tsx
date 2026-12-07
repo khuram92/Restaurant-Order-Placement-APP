@@ -50,8 +50,13 @@ export default function AdminDashboard() {
     <View className="flex-1">
       <Stack.Screen options={{ headerShown: false }} />
 
-      {/* Olive top area */}
-      <View style={{ backgroundColor: colors.brand }}>
+     {/* Brown top area */}
+      <View
+        style={{
+          backgroundColor: colors.brand,
+          borderBottomLeftRadius: 28,
+          borderBottomRightRadius: 28,
+        }}>
         <SafeAreaView edges={["top"]}>
           <View className="px-6 pb-8 pt-4">
             <View className="flex-row items-center justify-between">
@@ -96,9 +101,7 @@ export default function AdminDashboard() {
       </View>
 
       {/* Menu */}
-      <View
-        className="-mt-4 flex-1 rounded-t-3xl px-5 pt-6"
-        style={{ backgroundColor: colors.mist }}>
+      <View className="-mt-4 flex-1 rounded-t-3xl px-5 pt-6">
         <Text className="mb-3 text-xs font-bold uppercase tracking-wide text-brand-light">
           Manage
         </Text>

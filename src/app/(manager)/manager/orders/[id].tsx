@@ -259,9 +259,7 @@ export default function ManagerOrderDetailScreen() {
 
   if (loading || error || !order) {
     return (
-      <View
-        className="flex-1 items-center justify-center px-8"
-        style={{ backgroundColor: colors.mist }}>
+      <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ title: "Order" }} />
         {loading ? (
           <ActivityIndicator size="large" color={colors.brand} />

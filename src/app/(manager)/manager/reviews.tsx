@@ -401,7 +401,7 @@ export default function ManagerReviewsScreen() {
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       className="flex-1"
-      style={{ backgroundColor: colors.mist }}>
+      >
       <Stack.Screen options={{ title: "Reviews" }} />
 
       {loading && !data ? (
