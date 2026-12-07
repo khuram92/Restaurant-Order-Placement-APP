@@ -124,14 +124,7 @@ function ItemRow({
               style={{ marginLeft: 4 }}
             />
           ))}
-          {item.isSpicy && (
-            <Ionicons
-              name="flame"
-              size={13}
-              color={colors.danger}
-              style={{ marginLeft: 4 }}
-            />
-          )}
+          
         </View>
         <Text className="mt-0.5 text-sm font-semibold text-brand">
           {itemPriceText(item)}

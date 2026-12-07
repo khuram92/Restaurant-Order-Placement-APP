@@ -107,22 +107,18 @@ export const ASSISTANT_TOOLS: ToolDef[] = [
   {
     name: "search_dishes",
     description:
-      "Find dishes on the menus of restaurants in the app. Use for questions like 'spicy biryani under 800' or 'something with chicken'.",
+      "Find dishes on the menus of restaurants in the app. Use for questions like 'iced latte under 800' or 'something with caramel'.",
     parameters: {
       type: "object",
       properties: {
         query: {
           type: "string",
           description:
-            "1–2 short keywords in English, e.g. 'biryani', 'zinger burger'. Leave out to browse.",
+            "1–2 short keywords in English, e.g. 'latte', 'cappuccino'. Leave out to browse.",
         },
         max_price: {
           type: "number",
           description: "Highest price in PKR, if the customer gave a budget",
-        },
-        spicy: {
-          type: "boolean",
-          description: "true if the customer wants spicy food",
         },
       },
     },
@@ -130,14 +126,14 @@ export const ASSISTANT_TOOLS: ToolDef[] = [
   {
     name: "search_restaurants",
     description:
-      "Find restaurants by name or cuisine (e.g. 'pizza', 'Chinese', 'Café Aroma').",
+      "Find DailyBrew branches by name or area (e.g. 'Androon', 'Thokar', 'Gulberg').",
     parameters: {
       type: "object",
       properties: {
         query: {
           type: "string",
           description:
-            "Restaurant name or cuisine. Leave out to list nearby/popular ones.",
+            "Branch name or area. Leave out to list nearby/popular ones.",
         },
         open_now: {
           type: "boolean",
@@ -182,13 +178,16 @@ const searchDishes = async (ctx: Ctx, args: Record<string, unknown>) => {
     typeof args.query === "string" ? args.query.trim().slice(0, 40) : "";
   const maxPrice =
     typeof args.max_price === "number" ? args.max_price : undefined;
-  const spicy = args.spicy === true;
 
   const regex = query ? new RegExp(escapeRegex(query), "i") : null;
+
+  const branchIds = (
+    await Restaurant.find({ isActive: true }).select("_id").lean()
+  ).map((r) => r._id);
   const items = await MenuItem.find({
+    restaurantId: { $in: branchIds },
     isAvailable: true,
     ...(regex && { $or: [{ name: regex }, { description: regex }] }),
-    ...(spicy && { isSpicy: true }),
   })
     .limit(80)
     .lean();
@@ -241,7 +240,7 @@ const searchDishes = async (ctx: Ctx, args: Record<string, unknown>) => {
         dishes: rows.map(({ i, r, price, st, km }) => ({
           dish: i.name,
           price: i.sizes.length > 0 ? `from ${money(price)}` : money(price),
-          spicy: i.isSpicy,
+
           serves: i.serves ?? i.sizes[0]?.serves,
           restaurant: r.name,
           restaurantStatus: st.text,

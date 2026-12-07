@@ -106,7 +106,7 @@ const itemFields = {
   isBestseller: z.boolean(),
   isChefSpecial: z.boolean(),
   isNewDish: z.boolean(),
-  isSpicy: z.boolean(),
+
   isAvailable: z.boolean(),
 };
 

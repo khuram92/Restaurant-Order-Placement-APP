@@ -13,7 +13,7 @@ export const ITEM_SYNC_FIELDS = [
   "isBestseller",
   "isChefSpecial",
   "isNewDish",
-  "isSpicy",
+ 
 ] as const;
 export const CATEGORY_SYNC_FIELDS = ["name", "description"] as const;
 

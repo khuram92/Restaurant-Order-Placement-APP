@@ -282,7 +282,7 @@ export default function ItemForm({
     isBestseller: false,
     isChefSpecial: false,
     isNewDish: false,
-    isSpicy: false,
+    
   });
 
   const [isAvailable, setIsAvailable] = useState(true);
@@ -343,7 +343,7 @@ export default function ItemForm({
             isBestseller: item.isBestseller,
             isChefSpecial: item.isChefSpecial,
             isNewDish: item.isNewDish,
-            isSpicy: item.isSpicy,
+            
           });
           setIsAvailable(item.isAvailable);
           setImageUrl(item.image);

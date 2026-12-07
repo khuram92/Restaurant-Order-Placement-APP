@@ -7,7 +7,6 @@ export type ItemTagKey =
   | "isBestseller"
   | "isChefSpecial"
   | "isNewDish"
-  | "isSpicy";
 
 export const ITEM_TAGS: {
   key: ItemTagKey;
@@ -28,7 +27,7 @@ export const ITEM_TAGS: {
     color: colors.brand,
   },
   { key: "isNewDish", label: "New", icon: "sparkles", color: colors.brand },
-  { key: "isSpicy", label: "Spicy", icon: "flame", color: colors.danger },
+  
 ];
 
 export const money = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;

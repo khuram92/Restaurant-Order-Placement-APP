@@ -40,7 +40,7 @@ export interface IMenuItem {
   isBestseller: boolean;
   isChefSpecial: boolean;
   isNewDish: boolean;
-  isSpicy: boolean;
+  
   isAvailable: boolean;
   sortOrder: number;
   brandItemId?: Types.ObjectId;
@@ -126,7 +126,7 @@ const menuItemSchema = new Schema<IMenuItem>(
     isBestseller: { type: Boolean, default: false },
     isChefSpecial: { type: Boolean, default: false },
     isNewDish: { type: Boolean, default: false },
-    isSpicy: { type: Boolean, default: false },
+    
     isAvailable: { type: Boolean, default: true },
     sortOrder: { type: Number, default: 0 },
     brandItemId: { type: Schema.Types.ObjectId, ref: "MenuItem" },

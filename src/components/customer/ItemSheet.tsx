@@ -412,7 +412,7 @@ export default function ItemSheet({
               <TextInput
                 value={note}
                 onChangeText={setNote}
-                placeholder="e.g. No onions, extra spicy"
+                placeholder="e.g. Less sugar, extra hot"
                 placeholderTextColor={colors.placeholder}
                 maxLength={150}
                 multiline

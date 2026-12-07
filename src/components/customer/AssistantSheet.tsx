@@ -32,10 +32,9 @@ type Message = {
 };
 
 const SUGGESTIONS = [
-  "Spicy food under Rs 800",
+  "Iced coffee under Rs 500",
   "Where's my order?",
   "What's open right now?",
-  "Kuch acha pizza batao",
 ];
 
 const HISTORY_SIZE = 10;
