@@ -4,19 +4,19 @@
     "slug": "Restaurant-Order-Placement-APP",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/dailybrew-app-icons-brown/icon.png",
     "scheme": "dailybrew",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/images/dailybrew-app-icons-brown/icon.png",
       "bundleIdentifier": "com.hash.restaurantorders"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#3d2510",
+        "foregroundImage": "./assets/images/dailybrew-app-icons-brown/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/dailybrew-app-icons-brown/android-icon-background.png",
+        "monochromeImage": "./assets/images/dailybrew-app-icons-brown/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.hash.restaurantorders",
@@ -42,21 +42,22 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow location access so we can check if a restaurant delivers to you."
+          "locationWhenInUsePermission": "Allow location access to find your nearest DailyBrew branch and check delivery."
         }
       ],
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#563517",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#3d2510",
+          "image": "./assets/images/dailybrew-app-icons-brown/splash-icon.png",
+          "imageWidth": 200
         }
       ],
       [
         "expo-notifications",
         {
+          "icon": "./assets/images/dailybrew-app-icons-brown/notification-icon.png",
           "color": "#563517",
           "sounds": ["./assets/sounds/new_order.wav"]
         }
