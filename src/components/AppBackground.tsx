@@ -3,13 +3,11 @@ import { Image, StyleSheet, View, useWindowDimensions } from "react-native";
 import { colors } from "../constants/theme";
 
 const TILE = 300; // size of bg-pattern.png in dp (@2x / @3x are the sharp versions)
-const pattern = require("../../assets/images/dailybrew-bg-tiles/light-bold/bg-pattern-dark.png");
-
-
+const pattern = require("../../assets/images/dailybrew-bg-tiles/light-bold/bg-pattern.png");
 export default function AppBackground({ children }: { children: ReactNode }) {
   const { width, height } = useWindowDimensions();
   const cols = Math.ceil(width / TILE);
-  const rows = Math.ceil(height / TILE) + 1; 
+  const rows = Math.ceil(height / TILE) + 1;
 
   return (
     <View style={styles.root}>

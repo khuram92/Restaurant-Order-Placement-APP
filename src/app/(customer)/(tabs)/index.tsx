@@ -211,7 +211,7 @@ export default function CustomerHome() {
               </View>
             </View>
             <Text className="mt-5 text-2xl font-extrabold text-white">
-              What are you craving?
+              Brew something lovely?
             </Text>
           </View>
         </SafeAreaView>
