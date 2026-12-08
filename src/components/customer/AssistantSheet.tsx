@@ -428,7 +428,7 @@ export default function AssistantSheet({
           <View
             className="flex-row items-end px-3 pt-2"
             style={{
-              backgroundColor: colors.brandLight,
+              backgroundColor: colors.brand,
               paddingBottom: insets.bottom + 8,
             }}>
             <TextInput

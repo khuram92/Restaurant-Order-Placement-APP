@@ -3,7 +3,7 @@ import { Image, StyleSheet, View, useWindowDimensions } from "react-native";
 import { colors } from "../constants/theme";
 
 const TILE = 300; // size of bg-pattern.png in dp (@2x / @3x are the sharp versions)
-const pattern = require("../../assets/images/bg-pattern.png");
+const pattern = require("../../assets/images/dailybrew-bg-tiles/light-bold/bg-pattern-dark.png");
 
 
 export default function AppBackground({ children }: { children: ReactNode }) {
