@@ -39,7 +39,6 @@ const SERVICE_LABEL = {
   delivery: "Delivery",
 } as const;
 
-/** Loads one of the customer's own orders, or sends 400/404 and returns null */
 const findMyOrderOr404 = async (req: Request, res: Response) => {
   const id = String(req.params.id);
   if (!mongoose.isValidObjectId(id)) {
@@ -50,6 +49,8 @@ const findMyOrderOr404 = async (req: Request, res: Response) => {
   if (!order) res.status(404).json({ message: "Order not found" });
   return order;
 };
+
+const TAKEAWAY_MAX_KM = Number(process.env.TAKEAWAY_MAX_KM) || 60;
 
 /** POST /api/orders — place an order (cash only) */
 export const createOrder = async (req: Request, res: Response) => {
@@ -103,7 +104,14 @@ export const createOrder = async (req: Request, res: Response) => {
       });
     }
   }
-
+  if (input.type === "takeaway" && coords && input.here) {
+    const pickupKm = distanceKm(input.here, { lat: coords[1], lng: coords[0] });
+    if (pickupKm > TAKEAWAY_MAX_KM) {
+      return res.status(409).json({
+        message: `You're ${formatKm(pickupKm)} from ${restaurant.name}. Takeaway is only for customers within ${TAKEAWAY_MAX_KM} km.`,
+      });
+    }
+  }
   try {
     const { items, subtotal } = await buildOrderItems(
       restaurant.id,

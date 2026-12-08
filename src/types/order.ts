@@ -112,6 +112,7 @@ export interface PlaceOrderInput {
     location?: { lat: number; lng: number };
   };
   dineIn?: { partySize: number };
+  here?: { lat: number; lng: number };
 }
 
 /** Manager order board */

@@ -21,7 +21,7 @@ import { cardShadow, colors } from "../../constants/theme";
 import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
 import { getErrorMessage } from "../../lib/api";
-import { getCurrentAddress } from "../../lib/location";
+import { getCurrentAddress, getQuickPosition } from "../../lib/location";
 import { setMyLocation, useMyLocation } from "../../lib/myLocation";
 import { getAddresses, saveAddress } from "../../services/addressApi";
 import { placeOrder } from "../../services/orderApi";
@@ -117,6 +117,22 @@ function Field({
     </View>
   );
 }
+
+const TAKEAWAY_WARN_KM = 20;
+const TAKEAWAY_MAX_KM = 60;
+
+const confirmAsync = (title: string, message: string, ok: string) =>
+  new Promise<boolean>((resolve) =>
+    Alert.alert(
+      title,
+      message,
+      [
+        { text: "Cancel", style: "cancel", onPress: () => resolve(false) },
+        { text: ok, onPress: () => resolve(true) },
+      ],
+      { cancelable: true, onDismiss: () => resolve(false) },
+    ),
+  );
 
 export default function CheckoutScreen() {
   const insets = useSafeAreaInsets();
@@ -221,7 +237,7 @@ export default function CheckoutScreen() {
   } | null>(null);
 
   useEffect(() => {
-    if (type !== "delivery" || !restaurantId || zone) return;
+    if (!restaurantId || zone) return; // delivery fee/radius + takeaway distance
     getCustomerRestaurant(restaurantId)
       .then((r) => {
         const c = r.location?.coordinates; // [lng, lat]
@@ -322,6 +338,28 @@ export default function CheckoutScreen() {
           : "No seats are free right now",
       );
     }
+    let here: { lat: number; lng: number } | null = null;
+    if (type === "takeaway" && zone?.center) {
+      here = myLoc
+        ? { lat: myLoc.lat, lng: myLoc.lng }
+        : await getQuickPosition(false);
+      if (here) {
+        const km = distanceKm(here, zone.center);
+        if (km > TAKEAWAY_MAX_KM) {
+          return setError(
+            `You're ${formatKm(km)} from ${restaurant.name}. Takeaway is only for customers within ${TAKEAWAY_MAX_KM} km.`,
+          );
+        }
+        if (km > TAKEAWAY_WARN_KM) {
+          const sure = await confirmAsync(
+            "Picking up from far away?",
+            `You're ${formatKm(km)} from ${restaurant.name}. Are you sure you can pick this order up?`,
+            "Yes, place order",
+          );
+          if (!sure) return;
+        }
+      }
+    }
     const input: PlaceOrderInput = {
       restaurantId: restaurant._id,
       type,
@@ -333,6 +371,7 @@ export default function CheckoutScreen() {
         ...(l.note && { note: l.note }),
       })),
       ...(note.trim() && { note: note.trim() }),
+      ...(here && { here }),
     };
     if (type === "delivery") {
       input.delivery = {
