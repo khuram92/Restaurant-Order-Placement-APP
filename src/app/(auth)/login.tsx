@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -104,15 +105,21 @@ export default function LoginScreen() {
             entering={FadeInUp.duration(600)}
             className="mb-10 items-center">
             <View
-              className="h-24 w-24 items-center justify-center rounded-full"
               style={{
-                backgroundColor: colors.brand,
-                ...shadow(0.35, 22, 10),
+                width: 116,
+                height: 116,
+                borderRadius: 58,
+                overflow: "hidden",
               }}>
-              <Ionicons name="cafe" size={44} color={colors.white} />
+              <Image
+                source={require("../../../assets/images/dailybrew-stacked.png")}
+                style={{ width: "100%", height: "100%" }}
+                contentFit="cover"
+                accessibilityLabel="DailyBrew"
+              />
             </View>
             <Text className="mt-5 text-3xl font-extrabold text-brand-dark">
-              Welcome to DailyBrew
+              Welcome 
             </Text>
             <Text className="mt-2 text-center text-base text-brand-light">
               Log in or sign up with your phone number or email

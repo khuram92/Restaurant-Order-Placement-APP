@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -85,11 +86,18 @@ export default function StaffLoginScreen() {
           behavior={Platform.OS === "ios" ? "padding" : undefined}
           className="flex-1 justify-center px-6">
           <View className="mb-8 items-center">
-            <View className="h-20 w-20 items-center justify-center rounded-full bg-brand shadow-lg">
-              <Ionicons
-                name="shield-checkmark"
-                size={38}
-                color={colors.white}
+            <View
+              style={{
+                width: 116,
+                height: 116,
+                borderRadius: 58,
+                overflow: "hidden",
+              }}>
+              <Image
+                source={require("../../../assets/images/dailybrew-stacked.png")}
+                style={{ width: "100%", height: "100%" }}
+                contentFit="cover"
+                accessibilityLabel="DailyBrew"
               />
             </View>
             <Text className="mt-4 text-3xl font-extrabold text-brand-dark">
