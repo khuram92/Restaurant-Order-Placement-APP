@@ -32,7 +32,7 @@ type Message = {
 };
 
 const SUGGESTIONS = [
-  "Iced coffee under Rs 500",
+  "Ice Tea under Rs 500",
   "Where's my order?",
   "What's open right now?",
 ];

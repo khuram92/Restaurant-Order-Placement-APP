@@ -357,121 +357,121 @@ function LockedNote({ text }: { text: string }) {
   );
 }
 
-function CuisinesInput({
-  value,
-  onChange,
-}: {
-  value: string[];
-  onChange: (next: string[]) => void;
-}) {
-  const [text, setText] = useState("");
-  const [focused, setFocused] = useState(false);
+// function CuisinesInput({
+//   value,
+//   onChange,
+// }: {
+//   value: string[];
+//   onChange: (next: string[]) => void;
+// }) {
+//   const [text, setText] = useState("");
+//   const [focused, setFocused] = useState(false);
 
-  const has = (c: string) =>
-    value.some((v) => v.toLowerCase() === c.toLowerCase());
+//   const has = (c: string) =>
+//     value.some((v) => v.toLowerCase() === c.toLowerCase());
 
-  const add = (raw: string) => {
-    // Allow "Pakistani, BBQ" in one go
-    const items = raw
-      .split(",")
-      .map((c) => c.trim())
-      .filter(Boolean);
-    const next = [...value];
-    for (const item of items) {
-      if (next.length >= MAX_CUISINES) break;
-      if (!next.some((v) => v.toLowerCase() === item.toLowerCase()))
-        next.push(item.slice(0, 30));
-    }
-    onChange(next);
-    setText("");
-  };
+//   const add = (raw: string) => {
+//     // Allow "Pakistani, BBQ" in one go
+//     const items = raw
+//       .split(",")
+//       .map((c) => c.trim())
+//       .filter(Boolean);
+//     const next = [...value];
+//     for (const item of items) {
+//       if (next.length >= MAX_CUISINES) break;
+//       if (!next.some((v) => v.toLowerCase() === item.toLowerCase()))
+//         next.push(item.slice(0, 30));
+//     }
+//     onChange(next);
+//     setText("");
+//   };
 
-  const remove = (c: string) => onChange(value.filter((v) => v !== c));
-  const full = value.length >= MAX_CUISINES;
+//   const remove = (c: string) => onChange(value.filter((v) => v !== c));
+//   const full = value.length >= MAX_CUISINES;
 
-  return (
-    <View className="mb-3">
-      <View className="mb-1.5 flex-row justify-between">
-        <Text className="text-sm font-semibold text-brand-dark">Cuisines</Text>
-        <Text className="text-xs text-brand-light">
-          {value.length}/{MAX_CUISINES}
-        </Text>
-      </View>
+//   return (
+//     <View className="mb-3">
+//       <View className="mb-1.5 flex-row justify-between">
+//         <Text className="text-sm font-semibold text-brand-dark">Cuisines</Text>
+//         <Text className="text-xs text-brand-light">
+//           {value.length}/{MAX_CUISINES}
+//         </Text>
+//       </View>
 
-      {/* Selected chips */}
-      {value.length > 0 && (
-        <View className="mb-2 flex-row flex-wrap gap-1.5">
-          {value.map((c) => (
-            <Pressable
-              key={c}
-              onPress={() => remove(c)}
-              className="flex-row items-center rounded-full px-3 py-1.5"
-              style={{ backgroundColor: colors.brand }}
-              hitSlop={4}>
-              <Text className="text-xs font-semibold text-white">{c}</Text>
-              <Text className="ml-1.5 text-xs text-white/80">✕</Text>
-            </Pressable>
-          ))}
-        </View>
-      )}
+//       {/* Selected chips */}
+//       {value.length > 0 && (
+//         <View className="mb-2 flex-row flex-wrap gap-1.5">
+//           {value.map((c) => (
+//             <Pressable
+//               key={c}
+//               onPress={() => remove(c)}
+//               className="flex-row items-center rounded-full px-3 py-1.5"
+//               style={{ backgroundColor: colors.brand }}
+//               hitSlop={4}>
+//               <Text className="text-xs font-semibold text-white">{c}</Text>
+//               <Text className="ml-1.5 text-xs text-white/80">✕</Text>
+//             </Pressable>
+//           ))}
+//         </View>
+//       )}
 
-      {/* Input + Add */}
-      {!full && (
-        <View className="flex-row items-center gap-2">
-          <View
-            className="flex-1 rounded-2xl border-2 px-4"
-            style={{
-              borderColor: focused ? colors.brand : colors.mistDark,
-              backgroundColor: focused ? colors.white : colors.mistLight,
-            }}>
-            <TextInput
-              value={text}
-              onChangeText={setText}
-              onFocus={() => setFocused(true)}
-              onBlur={() => setFocused(false)}
-              onSubmitEditing={() => add(text)}
-              placeholder="Type a cuisine"
-              placeholderTextColor={colors.placeholder}
-              autoCapitalize="words"
-              autoCorrect={false}
-              returnKeyType="done"
-              submitBehavior="submit"
-              selectionColor={colors.brand}
-              className="py-3 text-base text-[#2e2117]"
-            />
-          </View>
-          <Pressable
-            onPress={() => add(text)}
-            disabled={!text.trim()}
-            className="rounded-2xl px-4 py-3.5"
-            style={{
-              backgroundColor: text.trim() ? colors.brand : colors.mistDark,
-            }}>
-            <Text className="font-bold text-white">Add</Text>
-          </Pressable>
-        </View>
-      )}
+//       {/* Input + Add */}
+//       {!full && (
+//         <View className="flex-row items-center gap-2">
+//           <View
+//             className="flex-1 rounded-2xl border-2 px-4"
+//             style={{
+//               borderColor: focused ? colors.brand : colors.mistDark,
+//               backgroundColor: focused ? colors.white : colors.mistLight,
+//             }}>
+//             <TextInput
+//               value={text}
+//               onChangeText={setText}
+//               onFocus={() => setFocused(true)}
+//               onBlur={() => setFocused(false)}
+//               onSubmitEditing={() => add(text)}
+//               placeholder="Type a cuisine"
+//               placeholderTextColor={colors.placeholder}
+//               autoCapitalize="words"
+//               autoCorrect={false}
+//               returnKeyType="done"
+//               submitBehavior="submit"
+//               selectionColor={colors.brand}
+//               className="py-3 text-base text-[#2e2117]"
+//             />
+//           </View>
+//           <Pressable
+//             onPress={() => add(text)}
+//             disabled={!text.trim()}
+//             className="rounded-2xl px-4 py-3.5"
+//             style={{
+//               backgroundColor: text.trim() ? colors.brand : colors.mistDark,
+//             }}>
+//             <Text className="font-bold text-white">Add</Text>
+//           </Pressable>
+//         </View>
+//       )}
 
-      {/* Quick suggestions (only ones not added yet) */}
-      {!full && (
-        <View className="mt-2 flex-row flex-wrap gap-1.5">
-          {CUISINE_SUGGESTIONS.filter((s) => !has(s)).map((s) => (
-            <Pressable
-              key={s}
-              onPress={() => add(s)}
-              className="rounded-full border px-3 py-1"
-              style={{
-                borderColor: colors.mistDark,
-                backgroundColor: colors.mistLight,
-              }}>
-              <Text className="text-xs font-semibold text-brand">+ {s}</Text>
-            </Pressable>
-          ))}
-        </View>
-      )}
-    </View>
-  );
-}
+//       {/* Quick suggestions (only ones not added yet) */}
+//       {!full && (
+//         <View className="mt-2 flex-row flex-wrap gap-1.5">
+//           {CUISINE_SUGGESTIONS.filter((s) => !has(s)).map((s) => (
+//             <Pressable
+//               key={s}
+//               onPress={() => add(s)}
+//               className="rounded-full border px-3 py-1"
+//               style={{
+//                 borderColor: colors.mistDark,
+//                 backgroundColor: colors.mistLight,
+//               }}>
+//               <Text className="text-xs font-semibold text-brand">+ {s}</Text>
+//             </Pressable>
+//           ))}
+//         </View>
+//       )}
+//     </View>
+//   );
+// }
 
 // ---------- Images: cover + logo ----------
 const pickImage = (aspect: [number, number]) =>
@@ -800,10 +800,10 @@ export default function RestaurantForm({
             placeholder="A short line about the restaurant"
             multiline
           />
-          <CuisinesInput
+          {/* <CuisinesInput
             value={values.cuisines}
             onChange={(next) => set("cuisines", next)}
-          />
+          /> */}
           <View className="flex-row gap-3">
             <Field
               label="Phone"
