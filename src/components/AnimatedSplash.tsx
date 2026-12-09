@@ -7,6 +7,7 @@ import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withRepeat,
   withSequence,
   withTiming,
@@ -19,9 +20,12 @@ const BACKGROUND = "#3d2510"; // "backgroundColor"
 const SPLASH_IMAGE = require("../../assets/images/dailybrew-app-icons-brown/splash-icon.png"); // "image"
 const SIZE = 288; // "imageWidth"
 
-const MIN_VISIBLE_MS = 900; // don't just blink on fast phones
-const BREATHE = { duration: 700, easing: Easing.inOut(Easing.quad) };
-const EXIT = { duration: 450, easing: Easing.out(Easing.cubic) };
+const MIN_VISIBLE_MS = 1300; // long enough to see about one full "breath"
+// Slow, soft breathing (a sine curve feels natural)
+const BREATHE = { duration: 900, easing: Easing.inOut(Easing.sin) };
+// Exit: starts slowly, speeds up, then settles (no sudden jump)
+const EXIT_ZOOM = { duration: 650, easing: Easing.bezier(0.4, 0, 0.2, 1) };
+const EXIT_FADE = { duration: 520, easing: Easing.inOut(Easing.quad) };
 
 interface Props {
   /** true once the app is on the right screen (login checked) */
@@ -30,10 +34,7 @@ interface Props {
   onDone: () => void;
 }
 
-/**
- * Animated copy of the native splash: takes over from it, "breathes" while
- * the app loads behind it, then zooms + fades away to reveal the app.
- */
+
 export default function AnimatedSplash({ ready, onDone }: Props) {
   const scale = useSharedValue(1);
   const opacity = useSharedValue(1);
@@ -46,9 +47,9 @@ export default function AnimatedSplash({ ready, onDone }: Props) {
     started.current = true;
     shownAt.current = Date.now();
     void SplashScreen.hideAsync();
-    scale.set(
+       scale.set(
       withRepeat(
-        withSequence(withTiming(1.06, BREATHE), withTiming(1, BREATHE)),
+        withSequence(withTiming(1.05, BREATHE), withTiming(1, BREATHE)),
         -1,
       ),
     );
@@ -62,12 +63,17 @@ export default function AnimatedSplash({ ready, onDone }: Props) {
     const visibleFor = shownAt.current ? Date.now() - shownAt.current : 0;
     const timer = setTimeout(
       () => {
-        cancelAnimation(scale);
-        scale.set(withTiming(1.25, EXIT));
+                cancelAnimation(scale);
+        // Gentle zoom from wherever the breath is right now
+        scale.set(withTiming(1.12, EXIT_ZOOM));
+        // Fade starts a moment after the zoom, so it reads as one smooth motion
         opacity.set(
-          withTiming(0, EXIT, (finished) => {
-            if (finished) scheduleOnRN(onDone);
-          }),
+          withDelay(
+            130,
+            withTiming(0, EXIT_FADE, (finished) => {
+              if (finished) scheduleOnRN(onDone);
+            }),
+          ),
         );
       },
       Math.max(0, MIN_VISIBLE_MS - visibleFor),
