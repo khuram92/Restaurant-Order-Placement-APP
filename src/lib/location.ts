@@ -8,14 +8,13 @@ export interface CurrentAddress {
   city?: string;
 }
 
-
 export async function getCurrentAddress(): Promise<CurrentAddress> {
   const { status, canAskAgain } =
     await Location.requestForegroundPermissionsAsync();
   if (status !== "granted") {
     throw new Error(
       canAskAgain
-        ? "Allow location access so we can check if the restaurant delivers to you"
+        ? "Allow location access so we can find your nearest DailyBrew branch"
         : "Location is blocked for this app. Turn it on in your phone's Settings → Apps.",
     );
   }
@@ -45,7 +44,6 @@ export async function getCurrentAddress(): Promise<CurrentAddress> {
     lng: pos.coords.longitude,
   };
 
-  
   try {
     const [place] = await Location.reverseGeocodeAsync({
       latitude: result.lat,
@@ -61,13 +59,10 @@ export async function getCurrentAddress(): Promise<CurrentAddress> {
       if (area) result.area = area;
       if (city) result.city = city;
     }
-  } catch {
-    
-  }
+  } catch {}
 
   return result;
 }
-
 
 export async function getQuickPosition(
   ask = false,

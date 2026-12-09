@@ -87,7 +87,7 @@ export default function ManagerHome() {
     <View className="flex-1">
       <Stack.Screen options={{ headerShown: false }} />
 
-      {/* Olive top area */}
+      
       {/* Brown top area */}
       <View style={{ backgroundColor: colors.brand }}>
         <SafeAreaView edges={["top"]}>
