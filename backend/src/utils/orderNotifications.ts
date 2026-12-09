@@ -55,40 +55,47 @@ const saveToInbox = async (
 // ---------- Manager ----------
 
 
-export const  notifyNewOrder= async (order: OrderDoc) => {
-  const items = order.items.reduce((sum, i) => sum + i.quantity, 0);
-  const type = order.dineIn
-    ? `Dine-in · ${order.dineIn.partySize} people`
-    : TYPE_LABEL[order.type];
+export const notifyNewOrder = async (order: OrderDoc) => {
+  try {
+    const items = order.items.reduce((sum, i) => sum + i.quantity, 0);
+    const type = order.dineIn
+      ? `Dine-in · ${order.dineIn.partySize} people`
+      : TYPE_LABEL[order.type];
 
-  const managerIds = await managerIdsOf(order);
-  const text = {
-    title: `🛎️ New order #${order.orderNumber}`,
-    body: `${money(order.total)} · ${type} · ${items} item${items === 1 ? "" : "s"} · ${order.customerName}`,
-  };
+    const managerIds = await managerIdsOf(order);
+    const text = {
+      title: `🛎️ New order #${order.orderNumber}`,
+      body: `${money(order.total)} · ${type} · ${items} item${items === 1 ? "" : "s"} · ${order.customerName}`,
+    };
 
-  await saveToInbox(managerIds, order, text, "pending");
-  await sendPushToUsers(managerIds, {
-    ...text,
-    data: { type: "manager-order", orderId: String(order._id) },
-  });
+    await saveToInbox(managerIds, order, text, "pending");
+    await sendPushToUsers(managerIds, {
+      ...text,
+      data: { type: "manager-order", orderId: String(order._id) },
+    });
+  } catch (error) {
+    console.error("❌ New-order notification failed:", (error as Error).message);
+  }
 };
 
 
 export const notifyOrderCancelled = async (order: OrderDoc) => {
-  const managerIds = await managerIdsOf(order);
-  const text = {
-    title: `❌ Order #${order.orderNumber} cancelled`,
-    body: `${order.customerName} cancelled the order${order.cancelReason ? `: ${order.cancelReason}` : "."}`,
-  };
+  try {
+    const managerIds = await managerIdsOf(order);
+    const text = {
+      title: `❌ Order #${order.orderNumber} cancelled`,
+      body: `${order.customerName} cancelled the order${order.cancelReason ? `: ${order.cancelReason}` : "."}`,
+    };
 
-  await saveToInbox(managerIds, order, text, "cancelled");
-  await sendPushToUsers(managerIds, {
-    ...text,
-    data: { type: "manager-order", orderId: String(order._id) },
-  });
+    await saveToInbox(managerIds, order, text, "cancelled");
+    await sendPushToUsers(managerIds, {
+      ...text,
+      data: { type: "manager-order", orderId: String(order._id) },
+    });
+  } catch (error) {
+    console.error("❌ Cancel notification failed:", (error as Error).message);
+  }
 };
-
 // ---------- Customer ----------
 
 const CUSTOMER_TEXT: Partial<
@@ -271,17 +278,20 @@ export const notifyAutoCancelled = async (order: OrderDoc, minutes: number) => {
 
 export const notifyCustomerOfDelay = async (order: OrderDoc) => {
   if (!order.readyBy) return;
-  const text = {
-    title: "⏱️ Taking a little longer",
-    body: `${order.restaurantName} needs a few more minutes. Order #${order.orderNumber} is now ready around ${clock(order.readyBy)}.`,
-  };
-  await saveToInbox([order.customerId], order, text, order.status);
-  await sendPushToUsers([order.customerId], {
-    ...text,
-    data: { type: "customer-order", orderId: String(order._id) },
-  });
+  try {
+    const text = {
+      title: "⏱️ Taking a little longer",
+      body: `${order.restaurantName} needs a few more minutes. Order #${order.orderNumber} is now ready around ${clock(order.readyBy)}.`,
+    };
+    await saveToInbox([order.customerId], order, text, order.status);
+    await sendPushToUsers([order.customerId], {
+      ...text,
+      data: { type: "customer-order", orderId: String(order._id) },
+    });
+  } catch (error) {
+    console.error("❌ Delay notification failed:", (error as Error).message);
+  }
 };
-
 
 export const notifyOrderOverdue = async (order: OrderDoc, minutes: number) => {
   try {

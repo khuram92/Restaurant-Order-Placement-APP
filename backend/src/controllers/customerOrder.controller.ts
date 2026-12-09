@@ -23,7 +23,7 @@ import {
 
 import { deliveryFeeFor } from "../utils/deliveryFee.js";
 import { distanceKm, formatKm } from "../utils/geo.js";
-import { notifyOrderCancelled } from "../utils/orderNotifications.js";
+import { notifyNewOrder, notifyOrderCancelled } from "../utils/orderNotifications.js";
 import { emitOrderEvent } from "../utils/realtime.js";
 import { rebuildOrderLines } from "../utils/reorder.js";
 
