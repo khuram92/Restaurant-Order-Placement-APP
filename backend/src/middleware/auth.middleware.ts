@@ -6,6 +6,12 @@ import {
   type TokenPayload,
 } from "../utils/jwt.js";
 
+
+const ALLOWED_BEFORE_PASSWORD_CHANGE = new Set([
+  "GET /api/auth/me",
+  "PATCH /api/auth/change-password",
+  "POST /api/auth/push-token/remove", // logging out
+]);
 /** Checks the token and attaches the logged-in user to req.user */
 export const protect = async (
   req: Request,
@@ -33,8 +39,19 @@ export const protect = async (
       .status(401)
       .json({ message: "Your session has ended. Please log in again." });
   }
-  if (!user.isActive)
+    if (!user.isActive)
     return res.status(403).json({ message: "Account is deactivated" });
+
+  // Temporary password: only changing it (or logging out) is allowed
+  if (user.mustChangePassword) {
+    const route = `${req.method} ${req.baseUrl}${req.path}`.replace(/\/$/, "");
+    if (!ALLOWED_BEFORE_PASSWORD_CHANGE.has(route)) {
+      return res.status(403).json({
+        message: "Please change your temporary password first.",
+        code: "PASSWORD_CHANGE_REQUIRED",
+      });
+    }
+  }
 
   req.user = user;
   next();

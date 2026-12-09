@@ -55,7 +55,7 @@ const saveToInbox = async (
 // ---------- Manager ----------
 
 
-export const notifyNewOrder = async (order: OrderDoc) => {
+export const  notifyNewOrder= async (order: OrderDoc) => {
   const items = order.items.reduce((sum, i) => sum + i.quantity, 0);
   const type = order.dineIn
     ? `Dine-in · ${order.dineIn.partySize} people`

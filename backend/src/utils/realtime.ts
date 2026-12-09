@@ -19,9 +19,14 @@ export const initRealtime = (server: HttpServer) => {
       if (!token) return next(new Error("Not logged in"));
       const payload = verifyToken(token);
       const user = await User.findById(payload.id).select(
-        "role restaurantId isActive tokenVersion",
+        "role restaurantId isActive tokenVersion mustChangePassword",
       );
-      if (!user || !user.isActive || !tokenIsCurrent(payload, user))
+            if (
+        !user ||
+        !user.isActive ||
+        user.mustChangePassword ||
+        !tokenIsCurrent(payload, user)
+      )
         return next(new Error("Not allowed"));
       socket.data.userId = String(user._id);
       socket.data.role = user.role;
