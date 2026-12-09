@@ -69,7 +69,7 @@ export default function AdminDashboard() {
                 accessibilityLabel="DailyBrew"
               />
               <View className="flex-row items-center gap-4">
-                {/* <NotificationBell href="/manager/notifications" /> */}
+                
                 <Pressable
                   onPress={signOut}
                   hitSlop={8}
@@ -91,7 +91,7 @@ export default function AdminDashboard() {
             <View
               className="mt-6 flex-row items-center self-start gap-4 rounded-full px-3 py-1"
               style={{ backgroundColor: colors.brandDark }}>
-              <Ionicons name="briefcase" size={14} color={colors.white} />
+              <Ionicons name="shield-checkmark" size={14} color={colors.white} />
               <Text className="text-3xl font-extrabold text-white">
                 {user?.firstName ?? "SuperAdmin"}
               </Text>
