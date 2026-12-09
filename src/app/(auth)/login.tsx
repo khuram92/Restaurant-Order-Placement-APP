@@ -18,6 +18,7 @@ import { colors } from "../../constants/theme";
 import { getErrorMessage } from "../../lib/api";
 import { requestOtp } from "../../services/authApi";
 import { parseIdentifier } from "../../utils/identifier";
+import { useAuth } from "../../context/AuthContext";
 
 const BG = [colors.mist, colors.mist, colors.brand] as const;
 const BUTTON = [colors.brand, colors.brandDark] as const;
@@ -37,6 +38,8 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const [focused, setFocused] = useState(false);
 
+  const { isLoading } = useAuth();
+
   const handleContinue = async () => {
     setError("");
 
@@ -55,7 +58,6 @@ export default function LoginScreen() {
         params: {
           identifier: parsed.identifier,
           channel: res.channel,
-       
         },
       });
     } catch (err) {
@@ -79,7 +81,7 @@ export default function LoginScreen() {
     : focused
       ? colors.brand
       : colors.mistDark;
-
+  if (isLoading) return null;
   return (
     <LinearGradient
       colors={BG}
@@ -119,7 +121,7 @@ export default function LoginScreen() {
               />
             </View>
             <Text className="mt-5 text-3xl font-extrabold text-brand-dark">
-              Welcome 
+              Welcome
             </Text>
             <Text className="mt-2 text-center text-base text-brand-light">
               Log in or sign up with your phone number or email

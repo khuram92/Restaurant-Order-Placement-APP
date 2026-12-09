@@ -1,4 +1,3 @@
-
 import {
   DefaultTheme,
   SplashScreen,
@@ -7,6 +6,7 @@ import {
   router,
   useSegments,
   type ErrorBoundaryProps,
+  type Href,
 } from "expo-router";
 import { useEffect } from "react";
 import { LogBox, Pressable, Text, View } from "react-native";
@@ -32,7 +32,9 @@ function SplashScreenController() {
   const { isLoading } = useAuth();
 
   useEffect(() => {
-    if (!isLoading) SplashScreen.hideAsync();
+    if (isLoading) return;
+    const timer = setTimeout(() => void SplashScreen.hideAsync(), 3000);
+    return () => clearTimeout(timer);
   }, [isLoading]);
 
   return null;
@@ -60,19 +62,21 @@ function RootNavigator() {
     if (isLoading) return;
     const group = segments[0];
 
-    if (!user && group !== "(auth)") {
-      router.replace("/login");
-    } else if (isSuperAdmin && group !== "(admin)") {
-      router.replace("/admin");
-    } else if (mustChangePassword && group !== "(setup)") {
-      router.replace("/change-password");
-    } else if (isManager && !mustChangePassword && group !== "(manager)") {
-      router.replace("/manager");
-    } else if (needsProfile && group !== "(onboarding)") {
-      router.replace("/complete-profile");
-    } else if (isCustomer && !needsProfile && group !== "(customer)") {
-      router.replace("/");
+    let to: Href | null = null;
+    if (!user && group !== "(auth)") to = "/login";
+    else if (isSuperAdmin && group !== "(admin)") to = "/admin";
+    else if (mustChangePassword && group !== "(setup)") to = "/change-password";
+    else if (isManager && !mustChangePassword && group !== "(manager)")
+      to = "/manager";
+    else if (needsProfile && group !== "(onboarding)") to = "/complete-profile";
+    else if (isCustomer && !needsProfile && group !== "(customer)") to = "/";
+
+    if (to) {
+      router.replace(to);
+      return;
     }
+
+    void SplashScreen.hideAsync();
   }, [
     user,
     isLoading,
@@ -85,7 +89,7 @@ function RootNavigator() {
   ]);
 
   return (
-     <Stack
+    <Stack
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: "transparent" },
@@ -147,7 +151,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
     <View
       className="flex-1 items-center justify-center px-8"
       style={{ backgroundColor: colors.cream }}>
-            <View
+      <View
         style={{
           width: 116,
           height: 116,
@@ -169,8 +173,6 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
         Sorry about that. Please try again. If it keeps happening, close and
         reopen the app.
       </Text>
-
-      
 
       <Pressable
         onPress={retry}
