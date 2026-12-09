@@ -18,7 +18,7 @@ import { sendOtp } from "../utils/sendOtp.js";
 const OTP_EXPIRES_MINUTES = Number(process.env.OTP_EXPIRES_MINUTES) || 5;
 const OTP_RESEND_SECONDS = Number(process.env.OTP_RESEND_SECONDS) || 60;
 const OTP_MAX_ATTEMPTS = Number(process.env.OTP_MAX_ATTEMPTS) || 5;
-const isDev = process.env.NODE_ENV !== "production";
+
 
 const LABEL = { phone: "phone number", email: "email" } as const;
 
@@ -114,7 +114,7 @@ export const requestContactChange = async (req: Request, res: Response) => {
     channel,
     identifier,
     expiresInMinutes: OTP_EXPIRES_MINUTES,
-    ...(isDev && { devOtp: code }), // only in development
+    
   });
 };
 

@@ -16,7 +16,7 @@ import { disconnectUser } from "../utils/realtime.js";
 const OTP_EXPIRES_MINUTES = Number(process.env.OTP_EXPIRES_MINUTES) || 5;
 const OTP_RESEND_SECONDS = Number(process.env.OTP_RESEND_SECONDS) || 60;
 const OTP_MAX_ATTEMPTS = Number(process.env.OTP_MAX_ATTEMPTS) || 5;
-const isDev = process.env.NODE_ENV !== "production";
+
 
 const confirmSchema = z.object({
   code: z.string({ error: "Enter the code" }).regex(/^\d{6}$/, "The code has 6 digits"),
@@ -94,7 +94,7 @@ export const requestAccountDeletion = async (req: Request, res: Response) => {
     channels: sent.map((t) => t.channel),
     sentTo,
     expiresInMinutes: OTP_EXPIRES_MINUTES,
-    ...(isDev && { devOtp: code }),
+    
   });
 };
 

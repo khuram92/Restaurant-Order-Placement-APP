@@ -37,7 +37,7 @@ export default function VerifyOtpScreen() {
   const params = useLocalSearchParams<{
     identifier: string;
     channel: "email" | "phone";
-    devOtp?: string;
+    
   }>();
 
   const identifier = params.identifier ?? "";
@@ -53,7 +53,7 @@ export default function VerifyOtpScreen() {
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(RESEND_SECONDS);
-  const [devOtp, setDevOtp] = useState(params.devOtp);
+
 
   // Countdown for the resend button
   useEffect(() => {
@@ -99,7 +99,7 @@ export default function VerifyOtpScreen() {
     setResending(true);
     try {
       const res = await requestOtp(identifier);
-      setDevOtp(res.devOtp);
+    
       setCode("");
       setSecondsLeft(RESEND_SECONDS);
       setInfo(`A new code was sent to your ${res.channel}`);

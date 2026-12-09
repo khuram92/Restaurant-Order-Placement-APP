@@ -55,7 +55,7 @@ export default function LoginScreen() {
         params: {
           identifier: parsed.identifier,
           channel: res.channel,
-          ...(__DEV__ && res.devOtp ? { devOtp: res.devOtp } : {}),
+       
         },
       });
     } catch (err) {

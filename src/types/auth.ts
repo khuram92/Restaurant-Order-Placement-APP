@@ -23,7 +23,7 @@ export interface RequestOtpResponse {
   channel: "email" | "phone";
   isNewUser: boolean;
   expiresInMinutes: number;
-  devOtp?: string; // only in development
+  
 }
 
 export interface AuthResponse {
@@ -45,5 +45,5 @@ export interface ContactChangeResponse {
   channel: "email" | "phone";
   identifier: string; // the cleaned-up value the code was sent to
   expiresInMinutes: number;
-  devOtp?: string; // only in development
+
 }

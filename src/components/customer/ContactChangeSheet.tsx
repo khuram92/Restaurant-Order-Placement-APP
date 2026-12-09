@@ -47,7 +47,7 @@ export default function ContactChangeSheet({
   const [value, setValue] = useState("");
   const [sentTo, setSentTo] = useState(""); // cleaned-up value from the server
   const [code, setCode] = useState("");
-  const [devCode, setDevCode] = useState("");
+ 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [wait, setWait] = useState(0); // resend countdown
@@ -59,7 +59,7 @@ export default function ContactChangeSheet({
     setValue("");
     setSentTo("");
     setCode("");
-    setDevCode("");
+    
     setError("");
     setWait(0);
   }, [channel]);
@@ -80,7 +80,7 @@ export default function ContactChangeSheet({
     try {
       const res = await requestContactChange(target);
       setSentTo(res.identifier);
-      setDevCode(res.devOtp ?? "");
+      
       setCode("");
       setStep("code");
       setWait(RESEND_SECONDS);
@@ -204,11 +204,7 @@ export default function ContactChangeSheet({
                 className="absolute h-0 w-0 opacity-0"
               />
 
-              {!!devCode && (
-                <Text className="mt-3 text-center text-xs text-brand-light">
-                  Dev code: <Text className="font-bold text-brand">{devCode}</Text>
-                </Text>
-              )}
+              
 
               <View className="mt-3 flex-row items-center justify-between">
                 <Pressable onPress={() => setStep("enter")} disabled={busy} hitSlop={8}>

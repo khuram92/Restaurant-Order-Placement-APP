@@ -28,7 +28,7 @@ import { promotionsSchema } from "../validators/broadcast.validators.js";
 const OTP_EXPIRES_MINUTES = Number(process.env.OTP_EXPIRES_MINUTES) || 5;
 const OTP_RESEND_SECONDS = Number(process.env.OTP_RESEND_SECONDS) || 60;
 const OTP_MAX_ATTEMPTS = Number(process.env.OTP_MAX_ATTEMPTS) || 5;
-const isDev = process.env.NODE_ENV !== "production";
+
 
 // ---------- Schemas ----------
 const loginSchema = z.object({
@@ -203,7 +203,7 @@ export const requestOtp = async (req: Request, res: Response) => {
     channel,
     isNewUser: !existing, // app shows the "Name" field if true
     expiresInMinutes: OTP_EXPIRES_MINUTES,
-    ...(isDev && { devOtp: code }), // only in development
+    
   });
 };
 

@@ -108,7 +108,7 @@ export const verifyContactChange = async (identifier: string, code: string) => {
 
 /** Customer: send a code to confirm deleting the account */
 export const requestAccountDeletion = async () => {
-  const { data } = await api.post<{ message: string; sentTo: string; devOtp?: string }>(
+  const { data } = await api.post<{ message: string; sentTo: string }>(
     "/auth/delete-account/request",
   );
   return data;
