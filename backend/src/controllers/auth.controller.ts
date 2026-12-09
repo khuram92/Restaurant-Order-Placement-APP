@@ -208,6 +208,7 @@ export const requestOtp = async (req: Request, res: Response) => {
 };
 
 /** POST /api/auth/otp/verify   { identifier, code } */
+/** POST /api/auth/otp/verify   { identifier, code } */
 export const verifyOtp = async (req: Request, res: Response) => {
   const parsed = verifyOtpSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -223,28 +224,44 @@ export const verifyOtp = async (req: Request, res: Response) => {
   const { identifier, channel } = result;
   const { code } = parsed.data;
 
-  const otp = await Otp.findOne({
-    identifier,
-    purpose: { $nin: ["contact", "delete"] },
-  });
-  if (!otp || otp.expiresAt < new Date()) {
+  // Count this attempt FIRST, in one atomic step, so parallel guesses can't
+  // all read "0 attempts" at once: each request gets its own number (1, 2, 3…)
+  const otp = await Otp.findOneAndUpdate(
+    {
+      identifier,
+      purpose: { $nin: ["contact", "delete"] },
+      attempts: { $lt: OTP_MAX_ATTEMPTS },
+      expiresAt: { $gt: new Date() },
+    },
+    { $inc: { attempts: 1 } },
+    { new: true },
+  );
+
+  if (!otp) {
+    // Either expired / never requested, or out of attempts
+    const current = await Otp.findOne({
+      identifier,
+      purpose: { $nin: ["contact", "delete"] },
+    }).select("expiresAt");
+    if (current && current.expiresAt > new Date()) {
+      await current.deleteOne();
+      return res
+        .status(429)
+        .json({ message: "Too many wrong attempts, request a new code" });
+    }
     return res
       .status(400)
       .json({ message: "Code expired, please request a new one" });
   }
-  if (otp.attempts >= OTP_MAX_ATTEMPTS) {
-    await otp.deleteOne();
-    return res
-      .status(429)
-      .json({ message: "Too many wrong attempts, request a new code" });
-  }
+
   if (!otpMatches(code, otp.codeHash)) {
-    otp.attempts += 1;
-    await otp.save();
     const left = OTP_MAX_ATTEMPTS - otp.attempts;
-    return res
-      .status(400)
-      .json({ message: `Incorrect code. ${left} attempt(s) left` });
+    return res.status(400).json({
+      message:
+        left > 0
+          ? `Incorrect code. ${left} attempt(s) left`
+          : "Incorrect code. Request a new one",
+    });
   }
 
   let user = await User.findOne({ [channel]: identifier });

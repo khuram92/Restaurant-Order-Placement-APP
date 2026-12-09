@@ -135,27 +135,43 @@ export const verifyContactChange = async (req: Request, res: Response) => {
   const { identifier, channel } = result;
   const user = req.user!;
 
-  const otp = await Otp.findOne({
-    identifier,
-    purpose: "contact",
-    userId: user._id,
-  });
-  if (!otp || otp.expiresAt < new Date()) {
+    // Count this attempt first, in one atomic step (parallel guesses can't skip the limit)
+  const otp = await Otp.findOneAndUpdate(
+    {
+      identifier,
+      purpose: "contact",
+      userId: user._id,
+      attempts: { $lt: OTP_MAX_ATTEMPTS },
+      expiresAt: { $gt: new Date() },
+    },
+    { $inc: { attempts: 1 } },
+    { new: true },
+  );
+
+  if (!otp) {
+    const current = await Otp.findOne({
+      identifier,
+      purpose: "contact",
+      userId: user._id,
+    }).select("expiresAt");
+    if (current && current.expiresAt > new Date()) {
+      await current.deleteOne();
+      return res
+        .status(429)
+        .json({ message: "Too many wrong attempts, request a new code" });
+    }
     return res
       .status(400)
       .json({ message: "Code expired, please request a new one" });
   }
-  if (otp.attempts >= OTP_MAX_ATTEMPTS) {
-    await otp.deleteOne();
-    return res
-      .status(429)
-      .json({ message: "Too many wrong attempts, request a new code" });
-  }
+
   if (!otpMatches(parsed.data.code, otp.codeHash)) {
-    otp.attempts += 1;
-    await otp.save();
+    const left = OTP_MAX_ATTEMPTS - otp.attempts;
     return res.status(400).json({
-      message: `Incorrect code. ${OTP_MAX_ATTEMPTS - otp.attempts} attempt(s) left`,
+      message:
+        left > 0
+          ? `Incorrect code. ${left} attempt(s) left`
+          : "Incorrect code. Request a new one",
     });
   }
 
