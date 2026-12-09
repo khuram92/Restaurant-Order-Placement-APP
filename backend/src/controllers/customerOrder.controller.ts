@@ -51,6 +51,7 @@ const findMyOrderOr404 = async (req: Request, res: Response) => {
 };
 
 const TAKEAWAY_MAX_KM = Number(process.env.TAKEAWAY_MAX_KM) || 60;
+const MAX_ACTIVE_ORDERS = Number(process.env.MAX_ACTIVE_ORDERS) || 3;
 
 /** POST /api/orders — place an order (cash only) */
 export const createOrder = async (req: Request, res: Response) => {
@@ -59,7 +60,15 @@ export const createOrder = async (req: Request, res: Response) => {
     return res.status(400).json({ message: firstIssue(parsed.error) });
   const input = parsed.data;
   const customer = req.user!;
-
+  const activeCount = await Order.countDocuments({
+    customerId: customer._id,
+    status: { $in: ACTIVE_STATUSES },
+  });
+  if (activeCount >= MAX_ACTIVE_ORDERS) {
+    return res.status(429).json({
+      message: `You already have ${activeCount} orders in progress. Please wait until one is completed before placing another.`,
+    });
+  }
   const [restaurant, hasManager] = await Promise.all([
     Restaurant.findOne({ _id: input.restaurantId, isActive: true }),
     User.exists({
