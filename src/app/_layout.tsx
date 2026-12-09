@@ -8,7 +8,7 @@ import {
   type ErrorBoundaryProps,
   type Href,
 } from "expo-router";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { LogBox, Pressable, Text, View } from "react-native";
 import { colors } from "../constants/theme";
 import "../../global.css";
@@ -20,6 +20,7 @@ import { useRealtime } from "../hooks/useRealtime";
 import { Sentry, setSentryUser } from "../lib/sentry";
 import AppBackground from "../components/AppBackground";
 import { Image } from "expo-image";
+import AnimatedSplash from "../components/AnimatedSplash";
 
 LogBox.ignoreLogs(["ImageBackground is deprecated"]);
 const TRANSPARENT_THEME = {
@@ -28,19 +29,19 @@ const TRANSPARENT_THEME = {
 };
 SplashScreen.preventAutoHideAsync();
 
-function SplashScreenController() {
+function SplashScreenController({ onReady }: { onReady: () => void }) {
   const { isLoading } = useAuth();
 
   useEffect(() => {
     if (isLoading) return;
-    const timer = setTimeout(() => void SplashScreen.hideAsync(), 3000);
+    const timer = setTimeout(onReady, 3000);
     return () => clearTimeout(timer);
-  }, [isLoading]);
+  }, [isLoading, onReady]);
 
   return null;
 }
 
-function RootNavigator() {
+function RootNavigator({ onReady }: { onReady: () => void }) {
   const { user, isLoading } = useAuth();
   const segments = useSegments();
 
@@ -76,7 +77,7 @@ function RootNavigator() {
       return;
     }
 
-    void SplashScreen.hideAsync();
+    onReady();
   }, [
     user,
     isLoading,
@@ -86,6 +87,7 @@ function RootNavigator() {
     needsProfile,
     isCustomer,
     segments,
+    onReady,
   ]);
 
   return (
@@ -128,14 +130,24 @@ function RootNavigator() {
 }
 
 function RootLayout() {
+  // ready = the app is on the right screen; done = the splash exit has finished
+  const [appReady, setAppReady] = useState(false);
+  const [splashDone, setSplashDone] = useState(false);
+  const markReady = useCallback(() => setAppReady(true), []);
+  const removeSplash = useCallback(() => setSplashDone(true), []);
+
   return (
     <ThemeProvider value={TRANSPARENT_THEME}>
       <AppBackground>
         <AuthProvider>
           <CartProvider>
-            <SplashScreenController />
-            <RootNavigator />
+            <SplashScreenController onReady={markReady} />
+            <RootNavigator onReady={markReady} />
             <OfflineBanner />
+            {/* On top of everything until its exit animation finishes */}
+            {!splashDone && (
+              <AnimatedSplash ready={appReady} onDone={removeSplash} />
+            )}
           </CartProvider>
         </AuthProvider>
       </AppBackground>
