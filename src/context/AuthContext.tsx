@@ -14,7 +14,7 @@ import { clearMyLocation } from "../lib/myLocation";
 import { getCurrentPushToken } from "../lib/notifications";
 import { reconnectRealtime } from "../lib/realtime";
 import { getToken, removeToken, saveToken } from "../lib/storage";
-import { getMe } from "../services/authApi";
+import { getMe, renewSession } from "../services/authApi";
 import { removePushToken } from "../services/pushApi";
 import type { User } from "../types/auth";
 
@@ -42,6 +42,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         if (!token) return;
 
         const me = await getMe();
+
+        if (me.role === "customer") {
+          try {
+            await saveToken(await renewSession());
+          } catch {}
+        }
+
         setUser(me);
       } catch (error) {
         if (axios.isAxiosError(error) && error.response?.status === 401) {

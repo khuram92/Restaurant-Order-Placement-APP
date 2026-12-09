@@ -4,7 +4,6 @@ import { Otp } from "../models/Otp.js";
 import { User } from "../models/User.js";
 import { uploadAvatarImage } from "../utils/cloudinary.js";
 import { tokenFor } from "../utils/jwt.js";
-import { afterRevoke, revokeSessions } from "../utils/sessions.js";
 import {
   clearFailures,
   lockMessage,
@@ -23,6 +22,7 @@ import {
 } from "../utils/otpLimits.js";
 import { PASSWORD_REGEX, PASSWORD_RULE_MESSAGE } from "../utils/password.js";
 import { sendOtp } from "../utils/sendOtp.js";
+import { afterRevoke, revokeSessions } from "../utils/sessions.js";
 import { promotionsSchema } from "../validators/broadcast.validators.js";
 
 const OTP_EXPIRES_MINUTES = Number(process.env.OTP_EXPIRES_MINUTES) || 5;
@@ -413,7 +413,8 @@ export const changePassword = async (req: Request, res: Response) => {
  * Logs out every other device. This phone gets a fresh token and keeps its notifications.
  */
 export const logoutAllDevices = async (req: Request, res: Response) => {
-  const keep = typeof req.body?.keepPushToken === "string" ? req.body.keepPushToken : null;
+  const keep =
+    typeof req.body?.keepPushToken === "string" ? req.body.keepPushToken : null;
 
   const user = await User.findById(req.user!._id).select("+pushTokens");
   if (!user) return res.status(404).json({ message: "User not found" });
@@ -423,25 +424,31 @@ export const logoutAllDevices = async (req: Request, res: Response) => {
   await user.save();
   afterRevoke(user);
 
-  res.json({ message: "Logged out of all other devices", token: tokenFor(user) });
+  res.json({
+    message: "Logged out of all other devices",
+    token: tokenFor(user),
+  });
 };
-
-
 
 export const getMe = async (req: Request, res: Response) => {
   res.json({ user: req.user });
 };
-
+export const renewSession = async (req: Request, res: Response) => {
+  res.json({ token: tokenFor(req.user!) });
+};
 
 export const updatePreferences = async (req: Request, res: Response) => {
   const parsed = promotionsSchema.safeParse(req.body ?? {});
-  if (!parsed.success) return res.status(400).json({ message: parsed.error.issues[0]?.message });
+  if (!parsed.success)
+    return res.status(400).json({ message: parsed.error.issues[0]?.message });
 
   const user = req.user!;
   user.allowPromotions = parsed.data.allowPromotions;
   await user.save();
   res.json({
-    message: user.allowPromotions ? "You'll get offers and announcements" : "Offers and announcements turned off",
+    message: user.allowPromotions
+      ? "You'll get offers and announcements"
+      : "Offers and announcements turned off",
     user,
   });
 };

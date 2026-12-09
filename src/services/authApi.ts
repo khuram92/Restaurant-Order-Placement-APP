@@ -39,6 +39,12 @@ export const getMe = async () => {
   const { data } = await api.get<{ user: User }>("/auth/me");
   return data.user;
 };
+
+/** Customer: swap the current token for a fresh 90-day one */
+export const renewSession = async () => {
+  const { data } = await api.post<{ token: string }>("/auth/renew");
+  return data.token;
+};
 /** Customer: save first/last name, DOB and the optional second contact */
 export const completeProfile = async (input: CompleteProfileInput) => {
   const { data } = await api.patch<{ user: User }>(
@@ -48,11 +54,7 @@ export const completeProfile = async (input: CompleteProfileInput) => {
   return data.user;
 };
 
-/**
- * Customer: upload profile image.
- * Uses fetch instead of axios: React Native's FormData file uploads are more
- * reliable this way (fetch sets the multipart boundary itself).
- */
+
 export const uploadAvatar = async (image: {
   uri: string;
   mimeType?: string;

@@ -14,6 +14,7 @@ import {
   completeProfile,
   getMe,
   logoutAllDevices,
+  renewSession,
   requestOtp,
   staffLogin,
   updatePreferences,
@@ -94,6 +95,7 @@ router.patch(
   changePassword,
 );
 router.get("/me", protect, getMe);
+router.post("/renew", protect, authorize("customer"), renewSession);
 router.patch("/preferences", protect, authorize("customer"), updatePreferences);
 router.post("/logout-all", protect, logoutAllDevices);
 

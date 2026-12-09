@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { Image } from "expo-image";
 import { Stack, router } from "expo-router";
 import type { ComponentProps } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -59,19 +60,14 @@ export default function AdminDashboard() {
         }}>
         <SafeAreaView edges={["top"]}>
           <View className="px-6 pb-8 pt-4">
+            {/* Logo + Log out */}
             <View className="flex-row items-center justify-between">
-              <View
-                className="flex-row items-center rounded-full px-3 py-1"
-                style={{ backgroundColor: colors.brandDark }}>
-                <Ionicons
-                  name="shield-checkmark"
-                  size={14}
-                  color={colors.white}
-                />
-                <Text className="ml-1 text-xs font-bold uppercase text-white">
-                  Super Admin
-                </Text>
-              </View>
+              <Image
+                source={require("../../../../assets/images/dailybrew-wordmark-light.png")}
+                style={{ width: 130, height: 28 }}
+                contentFit="contain"
+                accessibilityLabel="DailyBrew"
+              />
               <Pressable
                 onPress={signOut}
                 hitSlop={8}
@@ -82,13 +78,23 @@ export default function AdminDashboard() {
                 </Text>
               </Pressable>
             </View>
+            <Text className="ml-1 text-sm font-bold uppercase text-white">
+              Admin
+            </Text>
 
-            <Text className="mt-6 text-sm" style={{ color: colors.brandSoft }}>
-              Welcome back
-            </Text>
-            <Text className="text-3xl font-extrabold text-white">
-              {user?.firstName ?? "Admin"}
-            </Text>
+            <View
+              className="mt-6 flex-row items-center self-start gap-4 rounded-full px-3 py-1"
+              style={{ backgroundColor: colors.brandDark }}>
+              <Ionicons
+                name="shield-checkmark"
+                size={14}
+                color={colors.white}
+              />
+              <Text className="text-3xl font-extrabold text-white">
+                {user?.firstName ?? "SuperAdmin"}
+              </Text>
+            </View>
+
             {!!user?.email && (
               <Text
                 className="mt-1 text-sm"
@@ -96,6 +102,9 @@ export default function AdminDashboard() {
                 {user.email}
               </Text>
             )}
+            <Text className="mt-3 text-xl" style={{ color: colors.brandSoft }}>
+              Welcome back
+            </Text>
           </View>
         </SafeAreaView>
       </View>

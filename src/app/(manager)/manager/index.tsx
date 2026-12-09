@@ -88,18 +88,18 @@ export default function ManagerHome() {
       <Stack.Screen options={{ headerShown: false }} />
 
       {/* Olive top area */}
+      {/* Brown top area */}
       <View style={{ backgroundColor: colors.brand }}>
         <SafeAreaView edges={["top"]}>
           <View className="px-6 pb-10 pt-4">
+            {/* Logo + bell + Log out */}
             <View className="flex-row items-center justify-between">
-              <View
-                className="flex-row items-center rounded-full px-3 py-1"
-                style={{ backgroundColor: colors.brandDark }}>
-                <Ionicons name="briefcase" size={14} color={colors.white} />
-                <Text className="ml-1 text-xs font-bold uppercase text-white">
-                  Manager
-                </Text>
-              </View>
+              <Image
+                source={require("../../../../assets/images/dailybrew-wordmark-light.png")}
+                style={{ width: 130, height: 28 }}
+                contentFit="contain"
+                accessibilityLabel="DailyBrew"
+              />
               <View className="flex-row items-center gap-4">
                 <NotificationBell href="/manager/notifications" />
                 <Pressable
@@ -113,12 +113,21 @@ export default function ManagerHome() {
                 </Pressable>
               </View>
             </View>
-
-            <Text className="mt-6 text-sm" style={{ color: colors.brandSoft }}>
-              Welcome back
+            <Text className="ml-1 text-sm font-bold uppercase text-white">
+              Manager
             </Text>
-            <Text className="text-3xl font-extrabold text-white">
-              {user?.firstName ?? "Manager"}
+            {/* Role badge */}
+            <View
+              className="mt-6 flex-row items-center self-start gap-4 rounded-full px-3 py-1"
+              style={{ backgroundColor: colors.brandDark }}>
+              <Ionicons name="briefcase" size={14} color={colors.white} />
+              <Text className="text-3xl font-extrabold text-white">
+                {user?.firstName ?? "Manager"}
+              </Text>
+            </View>
+
+            <Text className="mt-3 text-xl" style={{ color: colors.brandSoft }}>
+              Welcome back
             </Text>
           </View>
         </SafeAreaView>
