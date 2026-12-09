@@ -45,7 +45,7 @@ const itemsSummary = (o: Order) => {
 const runningHint = (o: Order) => {
   switch (o.status) {
     case "pending":
-      return `Waiting for the restaurant · auto-cancels in ${autoCancelIn(o)} min`;
+      return `Waiting for the cafe · auto-cancels in ${autoCancelIn(o)} min`;
     case "accepted":
       if (o.readyBy) return `Confirmed · ready around ${clockTime(o.readyBy)}`;
       return o.type === "dineIn"

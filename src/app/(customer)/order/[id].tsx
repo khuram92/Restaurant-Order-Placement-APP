@@ -198,7 +198,7 @@ function StepBar({ order }: { order: Order }) {
               }}
               numberOfLines={2}>
               {ORDER_STATUS_INFO[step].label.replace(
-                "Waiting for the restaurant",
+                "Waiting for the Cafe",
                 "Placed",
               )}
             </Text>

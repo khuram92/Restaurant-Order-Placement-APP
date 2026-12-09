@@ -17,7 +17,7 @@ export const ORDER_STATUS_INFO: Record<
   OrderStatus,
   { label: string; icon: IconName }
 > = {
-  pending: { label: "Waiting for the restaurant", icon: "hourglass" },
+  pending: { label: "Waiting for the cafe", icon: "hourglass" },
   accepted: { label: "Accepted", icon: "checkmark-circle" },
   rejected: { label: "Rejected", icon: "close-circle" },
   preparing: { label: "Being prepared", icon: "flame" },

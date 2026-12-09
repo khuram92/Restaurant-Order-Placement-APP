@@ -23,7 +23,10 @@ import {
 
 import { deliveryFeeFor } from "../utils/deliveryFee.js";
 import { distanceKm, formatKm } from "../utils/geo.js";
-import { notifyNewOrder, notifyOrderCancelled } from "../utils/orderNotifications.js";
+import {
+  notifyNewOrder,
+  notifyOrderCancelled,
+} from "../utils/orderNotifications.js";
 import { emitOrderEvent } from "../utils/realtime.js";
 import { rebuildOrderLines } from "../utils/reorder.js";
 
@@ -186,7 +189,7 @@ export const createOrder = async (req: Request, res: Response) => {
     for (let attempt = 0; ; attempt++) {
       try {
         const order = await new Order(data).save();
-         void notifyNewOrder(order);
+        void notifyNewOrder(order);
         emitOrderEvent("order:new", order);
         return res.status(201).json({ order });
       } catch (error) {
