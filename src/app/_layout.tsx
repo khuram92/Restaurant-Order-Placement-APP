@@ -1,3 +1,4 @@
+
 import {
   DefaultTheme,
   SplashScreen,
@@ -5,9 +6,11 @@ import {
   ThemeProvider,
   router,
   useSegments,
+  type ErrorBoundaryProps,
 } from "expo-router";
 import { useEffect } from "react";
-import { LogBox } from "react-native";
+import { LogBox, Pressable, Text, View } from "react-native";
+import { colors } from "../constants/theme";
 import "../../global.css";
 import OfflineBanner from "../components/OfflineBanner";
 import { AuthProvider, useAuth } from "../context/AuthContext";
@@ -16,6 +19,7 @@ import { usePushNotifications } from "../hooks/usePushNotifications";
 import { useRealtime } from "../hooks/useRealtime";
 import { Sentry, setSentryUser } from "../lib/sentry";
 import AppBackground from "../components/AppBackground";
+import { Image } from "expo-image";
 
 LogBox.ignoreLogs(["ImageBackground is deprecated"]);
 const TRANSPARENT_THEME = {
@@ -132,6 +136,49 @@ function RootLayout() {
         </AuthProvider>
       </AppBackground>
     </ThemeProvider>
+  );
+}
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
+
+  return (
+    <View
+      className="flex-1 items-center justify-center px-8"
+      style={{ backgroundColor: colors.cream }}>
+            <View
+        style={{
+          width: 116,
+          height: 116,
+          borderRadius: 58,
+          overflow: "hidden",
+        }}>
+        <Image
+          source={require("../../assets/images/dailybrew-stacked.png")}
+          style={{ width: "100%", height: "100%" }}
+          contentFit="cover"
+          accessibilityLabel="DailyBrew"
+        />
+      </View>
+
+      <Text className="mt-6 text-center text-xl font-extrabold text-brand-dark">
+        Something went wrong
+      </Text>
+      <Text className="mt-2 text-center text-sm text-brand-light">
+        Sorry about that. Please try again. If it keeps happening, close and
+        reopen the app.
+      </Text>
+
+      
+
+      <Pressable
+        onPress={retry}
+        className="mt-8 rounded-2xl px-8 py-3.5"
+        style={{ backgroundColor: colors.brand }}>
+        <Text className="text-base font-bold text-white">Try again</Text>
+      </Pressable>
+    </View>
   );
 }
 
