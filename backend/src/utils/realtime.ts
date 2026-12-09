@@ -76,3 +76,11 @@ export const emitOrderEvent = (name: OrderEventName, order: OrderDoc) => {
     .to("admins")
     .emit(name, event);
 };
+
+export const closeRealtime = (
+  server: HttpServer,
+  done: (err?: Error) => void,
+) => {
+  if (io) io.close(done); // also closes the HTTP server underneath
+  else server.close(done);
+};
