@@ -4,8 +4,8 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { colors } from "../../constants/theme";
+import { useBackupRefresh, useOrderEvents } from "../../lib/realtime";
 import { getUnreadCount } from "../../services/notificationApi";
-
 
 export default function NotificationBell({
   href = "/notifications",
@@ -21,13 +21,16 @@ export default function NotificationBell({
   }, []);
 
   // When the screen opens / comes back, and every 30 s while it's open
+  // When the screen opens / comes back
   useFocusEffect(
     useCallback(() => {
       refresh();
-      const timer = setInterval(refresh, 30000);
-      return () => clearInterval(timer);
     }, [refresh]),
   );
+  // Every order change also adds an inbox entry → update the badge live
+  useOrderEvents(() => refresh());
+  // Backup refresh only if the live connection is down
+  useBackupRefresh(refresh, 30000);
 
   // A push arrived while the app is open → update right away
   useEffect(() => {
@@ -46,7 +49,9 @@ export default function NotificationBell({
         <View
           className="absolute -right-0.5 -top-0.5 min-w-[20px] items-center rounded-full border-2 px-1"
           style={{ backgroundColor: colors.danger, borderColor: colors.brand }}>
-          <Text className="text-[10px] font-extrabold text-white">{unread > 9 ? "9+" : unread}</Text>
+          <Text className="text-[10px] font-extrabold text-white">
+            {unread > 9 ? "9+" : unread}
+          </Text>
         </View>
       )}
     </Pressable>

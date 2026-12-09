@@ -1,7 +1,7 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef } from "react";
 import { io, type Socket } from "socket.io-client";
-
+import { AppState } from "react-native";
 export interface OrderEvent {
   orderId: string;
   orderNumber: string;
@@ -68,5 +68,39 @@ export function useOrderEvents(onChange: Listener) {
         if (timer) clearTimeout(timer);
       };
     }, []),
+  );
+}
+
+
+/** Is the live connection up right now? */
+export const isRealtimeConnected = () => !!socket?.connected;
+
+export function useBackupRefresh(
+  refresh: () => void,
+  everyMs: number,
+  enabled = true,
+) {
+  const handler = useRef(refresh);
+  useEffect(() => {
+    handler.current = refresh;
+  });
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!enabled) return;
+
+      const timer = setInterval(() => {
+        if (!isRealtimeConnected()) handler.current();
+      }, everyMs);
+
+      const sub = AppState.addEventListener("change", (state) => {
+        if (state === "active") handler.current();
+      });
+
+      return () => {
+        clearInterval(timer);
+        sub.remove();
+      };
+    }, [everyMs, enabled]),
   );
 }

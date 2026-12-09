@@ -25,7 +25,7 @@ import OrderReviewCard from "../../../components/customer/OrderReviewCard";
 import { cardShadow, colors } from "../../../constants/theme";
 import { useReorder } from "../../../hooks/useReorder";
 import { getErrorMessage } from "../../../lib/api";
-import { useOrderEvents } from "../../../lib/realtime";
+import { useBackupRefresh, useOrderEvents } from "../../../lib/realtime";
 import { cancelMyOrder, getMyOrder } from "../../../services/orderApi";
 import type { Order, OrderStatus } from "../../../types/order";
 import { money } from "../../../utils/menuFormat";
@@ -386,11 +386,7 @@ export default function OrderScreen() {
     if (!e || e.orderId === String(id)) load();
   });
   const running = !!order && !FINISHED.includes(order.status);
-  useEffect(() => {
-    if (!running) return;
-    const timer = setInterval(load, 20000);
-    return () => clearInterval(timer);
-  }, [running, load]);
+  useBackupRefresh(load, 20000, running);
 
   const confirmCancel = () =>
     Alert.alert(

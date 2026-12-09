@@ -15,7 +15,7 @@ import PrepTimeSheet from "../../../../components/manager/PrepTimeSheet";
 import RejectSheet from "../../../../components/manager/RejectSheet";
 import { cardShadow, colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
-import { useOrderEvents } from "../../../../lib/realtime";
+import { useBackupRefresh, useOrderEvents } from "../../../../lib/realtime";
 import {
   listRestaurantOrders,
   updateOrderStatus,
@@ -338,10 +338,9 @@ export default function ManagerOrdersScreen() {
   useFocusEffect(
     useCallback(() => {
       load(tabRef.current);
-      const timer = setInterval(() => load(tabRef.current), 15000);
-      return () => clearInterval(timer);
     }, [load]),
   );
+  useBackupRefresh(() => load(tabRef.current), 15000);
 
   const loadMore = async () => {
     if (!data || loadingMore || data.page >= data.pages) return;

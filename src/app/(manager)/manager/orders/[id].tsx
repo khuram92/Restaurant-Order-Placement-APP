@@ -24,7 +24,7 @@ import PrepTimeSheet from "../../../../components/manager/PrepTimeSheet";
 import RejectSheet from "../../../../components/manager/RejectSheet";
 import { cardShadow, colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
-import { useOrderEvents } from "../../../../lib/realtime";
+import { useBackupRefresh,useOrderEvents } from "../../../../lib/realtime";
 import {
   delayOrder,
   getRestaurantOrder,
@@ -165,11 +165,7 @@ export default function ManagerOrderDetailScreen() {
   });
   // Refresh every 15 s while the order is still running (e.g. the customer cancels)
   const running = !!order && !FINISHED.includes(order.status);
-  useEffect(() => {
-    if (!running) return;
-    const timer = setInterval(load, 15000);
-    return () => clearInterval(timer);
-  }, [running, load]);
+  useBackupRefresh(load, 15000, running);
 
   const counting = !!order && showsEta(order);
   useEffect(() => {

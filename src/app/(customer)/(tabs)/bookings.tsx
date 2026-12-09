@@ -13,7 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { cardShadow, colors } from "../../../constants/theme";
 import { useReorder } from "../../../hooks/useReorder";
 import { getErrorMessage } from "../../../lib/api";
-import { useOrderEvents } from "../../../lib/realtime";
+import { useBackupRefresh, useOrderEvents } from "../../../lib/realtime";
 import { listMyOrders } from "../../../services/orderApi";
 import type {
   Order,
@@ -259,10 +259,9 @@ export default function BookingsScreen() {
   useFocusEffect(
     useCallback(() => {
       load(tabRef.current);
-      const timer = setInterval(() => load(tabRef.current), 20000);
-      return () => clearInterval(timer);
     }, [load]),
   );
+  useBackupRefresh(() => load(tabRef.current), 20000);
 
   const loadMore = async () => {
     if (!data || loadingMore || data.page >= data.pages) return;
