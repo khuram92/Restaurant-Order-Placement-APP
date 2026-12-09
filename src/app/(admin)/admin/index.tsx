@@ -59,8 +59,8 @@ export default function AdminDashboard() {
           borderBottomRightRadius: 28,
         }}>
         <SafeAreaView edges={["top"]}>
-          <View className="px-6 pb-8 pt-4">
-            {/* Logo + Log out */}
+          <View className="px-6 pb-10 pt-4">
+            {/* Logo + bell + Log out */}
             <View className="flex-row items-center justify-between">
               <Image
                 source={require("../../../../assets/images/dailybrew-wordmark-light.png")}
@@ -68,43 +68,41 @@ export default function AdminDashboard() {
                 contentFit="contain"
                 accessibilityLabel="DailyBrew"
               />
-              <Pressable
-                onPress={signOut}
-                hitSlop={8}
-                className="flex-row items-center">
-                <Ionicons name="log-out" size={20} color={colors.white} />
-                <Text className="ml-1 text-sm font-semibold text-white">
-                  Log out
-                </Text>
-              </Pressable>
+              <View className="flex-row items-center gap-4">
+                {/* <NotificationBell href="/manager/notifications" /> */}
+                <Pressable
+                  onPress={signOut}
+                  hitSlop={8}
+                  className="flex-row items-center">
+                  <Ionicons name="log-out" size={20} color={colors.white} />
+                  <Text className="ml-1 text-sm font-semibold text-white">
+                    Log out
+                  </Text>
+                </Pressable>
+              </View>
             </View>
             <Text className="ml-1 text-sm font-bold uppercase text-white">
               Admin
             </Text>
-
+            <Text className="mt-3 text-xl" style={{ color: colors.brandSoft }}>
+              Welcome back
+            </Text>
+            {/* Role badge */}
             <View
               className="mt-6 flex-row items-center self-start gap-4 rounded-full px-3 py-1"
               style={{ backgroundColor: colors.brandDark }}>
-              <Ionicons
-                name="shield-checkmark"
-                size={14}
-                color={colors.white}
-              />
+              <Ionicons name="briefcase" size={14} color={colors.white} />
               <Text className="text-3xl font-extrabold text-white">
                 {user?.firstName ?? "SuperAdmin"}
               </Text>
             </View>
-
             {!!user?.email && (
               <Text
-                className="mt-1 text-sm"
+                className="mt-1 text-sm px-2"
                 style={{ color: colors.brandSoft }}>
                 {user.email}
               </Text>
             )}
-            <Text className="mt-3 text-xl" style={{ color: colors.brandSoft }}>
-              Welcome back
-            </Text>
           </View>
         </SafeAreaView>
       </View>
