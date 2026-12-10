@@ -1,5 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
-import { router, Stack, useFocusEffect } from "expo-router";
+import {
+  router,
+  Stack,
+  useFocusEffect,
+  useLocalSearchParams,
+} from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -44,15 +49,27 @@ const TABS: { key: ManagerOrderTab; label: string }[] = [
   { key: "active", label: "In progress" },
   { key: "past", label: "Past" },
 ];
-
+const kitchenOrder = (a: Order, b: Order) => {
+  const cooking = (o: Order) =>
+    o.status === "accepted" || o.status === "preparing" ? 0 : 1;
+  const due = (o: Order) =>
+    o.readyBy ? new Date(o.readyBy).getTime() : Number.MAX_SAFE_INTEGER;
+  return (
+    cooking(a) - cooking(b) ||
+    due(a) - due(b) ||
+    new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+  );
+};
 function OrderCard({
   order,
+  now,
   busy,
   onNext,
   onReject,
   onOpen,
 }: {
   order: Order;
+  now: number;
   busy: boolean;
   onNext: () => void;
   onReject: () => void;
@@ -66,7 +83,7 @@ function OrderCard({
   const stopped = order.status === "rejected" || order.status === "cancelled";
   const isNew = order.status === "pending";
   const minsLeft =
-    showsEta(order) && order.readyBy ? minutesUntil(order.readyBy) : null;
+    showsEta(order) && order.readyBy ? minutesUntil(order.readyBy, now) : null;
   const overdue = minsLeft !== null && minsLeft < 0;
   const dueSoon = minsLeft !== null && minsLeft >= 0 && minsLeft <= 5;
 
@@ -291,12 +308,16 @@ function OrderCard({
 
 // ---------- Screen ----------
 export default function ManagerOrdersScreen() {
-  const [tab, setTab] = useState<ManagerOrderTab>("new");
+  const params = useLocalSearchParams<{ tab?: ManagerOrderTab }>();
+  const startTab: ManagerOrderTab =
+    params.tab === "active" || params.tab === "past" ? params.tab : "new";
+  const [tab, setTab] = useState<ManagerOrderTab>(startTab);
   const [data, setData] = useState<ManagerOrderListResponse | null>(
-    () => getCached<ManagerOrderListResponse>("manager:orders:new") ?? null,
+    () =>
+      getCached<ManagerOrderListResponse>(`manager:orders:${startTab}`) ?? null,
   );
   const [loading, setLoading] = useState(
-    () => !getCached("manager:orders:new"),
+    () => !getCached(`manager:orders:${startTab}`),
   );
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -314,7 +335,11 @@ export default function ManagerOrdersScreen() {
   const [waiting, setWaiting] = useState(0);
   const heldIds = useRef<Set<string>>(new Set());
   const listRef = useRef<FlatListInstance>(null);
-
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(timer);
+  }, []);
   // Wait 400 ms after typing stops before searching
   useEffect(() => {
     const timer = setTimeout(() => setSearch(query.trim()), 400);
@@ -451,7 +476,9 @@ export default function ManagerOrdersScreen() {
   const counts = data?.counts;
   // const seats = data?.seats;
   // const seatsFree = seats ? Math.max(0, seats.capacity - seats.inUse) : 0;
-
+  const orders = data?.orders ?? [];
+  const shownOrders =
+    tab === "active" ? [...orders].sort(kitchenOrder) : orders;
   return (
     <View className="flex-1">
       <Stack.Screen options={{ title: "Orders" }} />
@@ -594,7 +621,8 @@ export default function ManagerOrdersScreen() {
       ) : (
         <FlatList
           ref={listRef}
-          data={data?.orders ?? []}
+          data={shownOrders}
+          extraData={now}
           keyExtractor={(o) => o._id}
           contentContainerStyle={{
             padding: 16,
@@ -604,6 +632,7 @@ export default function ManagerOrdersScreen() {
           renderItem={({ item }) => (
             <OrderCard
               order={item}
+              now={now}
               busy={busyId === item._id}
               onNext={() => confirmNext(item)}
               onReject={() => setRejecting(item)}
