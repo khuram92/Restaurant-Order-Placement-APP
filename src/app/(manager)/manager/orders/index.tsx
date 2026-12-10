@@ -404,9 +404,9 @@ export default function ManagerOrdersScreen() {
     changeStatus(order, next);
   };
 
-  const counts = data?.counts;
-  const seats = data?.seats;
-  const seatsFree = seats ? Math.max(0, seats.capacity - seats.inUse) : 0;
+  // const counts = data?.counts;
+  // const seats = data?.seats;
+  // const seatsFree = seats ? Math.max(0, seats.capacity - seats.inUse) : 0;
 
   return (
     <View className="flex-1">
@@ -417,12 +417,12 @@ export default function ManagerOrdersScreen() {
         <View className="flex-row rounded-2xl bg-white p-1 " style={cardShadow}>
           {TABS.map((t) => {
             const active = tab === t.key;
-            const count =
-              t.key === "new"
-                ? counts?.new
-                : t.key === "active"
-                  ? counts?.active
-                  : undefined;
+            // const count =
+            //   t.key === "new"
+            //     ? counts?.new
+            //     : t.key === "active"
+            //       ? counts?.active
+            //       : undefined;
             return (
               <Pressable
                 key={t.key}
@@ -436,7 +436,7 @@ export default function ManagerOrdersScreen() {
                   style={{ color: active ? colors.white : colors.brandDark }}>
                   {t.label}
                 </Text>
-                {!!count && (
+                {/* {!!count && (
                   <View
                     className="ml-1.5 min-w-[20px] items-center rounded-full px-1.5"
                     style={{
@@ -452,7 +452,7 @@ export default function ManagerOrdersScreen() {
                       {count}
                     </Text>
                   </View>
-                )}
+                )} */}
               </Pressable>
             );
           })}
@@ -484,7 +484,7 @@ export default function ManagerOrdersScreen() {
           )}
         </View>
 
-        {!!seats && seats.capacity > 0 && !search && (
+        {/* {!!seats && seats.capacity > 0 && !search && (
           <View
             className="mt-3 rounded-2xl bg-white px-4 py-3"
             style={cardShadow}>
@@ -513,7 +513,7 @@ export default function ManagerOrdersScreen() {
               />
             </View>
           </View>
-        )}
+        )} */}
       </View>
 
       {loading ? (

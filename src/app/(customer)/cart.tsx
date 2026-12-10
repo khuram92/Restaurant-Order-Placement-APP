@@ -320,7 +320,7 @@ export default function CartScreen() {
           <View
             className="absolute bottom-0 left-0 right-0 px-4 pt-3"
             style={{
-              backgroundColor: colors.mist,
+              
               paddingBottom: insets.bottom + 12,
             }}>
             <Pressable

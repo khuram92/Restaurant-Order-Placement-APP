@@ -1,6 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -980,7 +986,6 @@ export default function CheckoutScreen() {
         <View
           className="absolute bottom-0 left-0 right-0 px-4 pt-3"
           style={{
-            backgroundColor: colors.mist,
             paddingBottom: insets.bottom + 12,
           }}>
           {!!error && (
