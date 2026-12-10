@@ -10,6 +10,7 @@ import {
   Text,
   TextInput,
   View,
+  type FlatListInstance,
 } from "react-native";
 import PrepTimeSheet from "../../../../components/manager/PrepTimeSheet";
 import RejectSheet from "../../../../components/manager/RejectSheet";
@@ -309,6 +310,9 @@ export default function ManagerOrdersScreen() {
   tabRef.current = tab;
   const searchRef = useRef(search);
   searchRef.current = search;
+  const shownNew = useRef<Set<string> | null>(null);
+  const [waiting, setWaiting] = useState(0);
+  const listRef = useRef<FlatListInstance>(null);
 
   // Wait 400 ms after typing stops before searching
   useEffect(() => {
@@ -316,15 +320,30 @@ export default function ManagerOrdersScreen() {
     return () => clearTimeout(timer);
   }, [query]);
 
-  const load = useCallback(async (which: ManagerOrderTab) => {
+  const load = useCallback(async (which: ManagerOrderTab, quiet = false) => {
     setError("");
     try {
       const term = searchRef.current;
       const result = await listRestaurantOrders(which, 1, term);
       result.orders.forEach((o) => setCached(`order:manager:${o._id}`, o));
       if (!term) setCached(`manager:orders:${which}`, result);
-      if (tabRef.current === which && searchRef.current === term)
+      if (tabRef.current !== which || searchRef.current !== term) return;
+
+      const onScreen = shownNew.current;
+      if (quiet && which === "new" && !term && onScreen) {
+        // Keep the list still: update the orders already shown, hold the rest
+        const held = result.orders.filter((o) => !onScreen.has(o._id));
+        setWaiting(held.length);
+        setData({
+          ...result,
+          orders: result.orders.filter((o) => onScreen.has(o._id)),
+        });
+      } else {
+        if (which === "new" && !term)
+          shownNew.current = new Set(result.orders.map((o) => o._id));
+        setWaiting(0);
         setData(result);
+      }
     } catch (err) {
       if (tabRef.current === which) setError(getErrorMessage(err));
     } finally {
@@ -340,24 +359,29 @@ export default function ManagerOrdersScreen() {
     const cached = search
       ? undefined
       : getCached<ManagerOrderListResponse>(`manager:orders:${tab}`);
+    shownNew.current =
+      tab === "new" && cached ? new Set(cached.orders.map((o) => o._id)) : null;
+    setWaiting(0);
     setData(cached ?? null);
     setLoading(!cached);
     load(tab);
   }, [tab, search, load]);
-  useOrderEvents(() => load(tabRef.current));
+  useOrderEvents(() => load(tabRef.current, true));
 
   useFocusEffect(
     useCallback(() => {
       load(tabRef.current);
     }, [load]),
   );
-  useBackupRefresh(() => load(tabRef.current), 15000);
+  useBackupRefresh(() => load(tabRef.current, true), 15000);
 
   const loadMore = async () => {
     if (!data || loadingMore || data.page >= data.pages) return;
     setLoadingMore(true);
     try {
       const more = await listRestaurantOrders(tab, data.page + 1, search);
+      if (tab === "new" && shownNew.current)
+        more.orders.forEach((o) => shownNew.current!.add(o._id));
       setData((d) =>
         d ? { ...more, orders: [...d.orders, ...more.orders] } : more,
       );
@@ -377,7 +401,7 @@ export default function ManagerOrdersScreen() {
     setBusyId(order._id);
     try {
       await updateOrderStatus(order._id, status, reason, prepMinutes);
-      await load(tab);
+      await load(tab, true);
     } catch (err) {
       Alert.alert("Couldn't update the order", getErrorMessage(err));
       load(tab);
@@ -404,7 +428,7 @@ export default function ManagerOrdersScreen() {
     changeStatus(order, next);
   };
 
-  // const counts = data?.counts;
+  const counts = data?.counts;
   // const seats = data?.seats;
   // const seatsFree = seats ? Math.max(0, seats.capacity - seats.inUse) : 0;
 
@@ -417,12 +441,12 @@ export default function ManagerOrdersScreen() {
         <View className="flex-row rounded-2xl bg-white p-1 " style={cardShadow}>
           {TABS.map((t) => {
             const active = tab === t.key;
-            // const count =
-            //   t.key === "new"
-            //     ? counts?.new
-            //     : t.key === "active"
-            //       ? counts?.active
-            //       : undefined;
+            const count =
+              t.key === "new"
+                ? counts?.new
+                : t.key === "active"
+                  ? counts?.active
+                  : undefined;
             return (
               <Pressable
                 key={t.key}
@@ -436,7 +460,7 @@ export default function ManagerOrdersScreen() {
                   style={{ color: active ? colors.white : colors.brandDark }}>
                   {t.label}
                 </Text>
-                {/* {!!count && (
+                {!!count && (
                   <View
                     className="ml-1.5 min-w-[20px] items-center rounded-full px-1.5"
                     style={{
@@ -452,7 +476,7 @@ export default function ManagerOrdersScreen() {
                       {count}
                     </Text>
                   </View>
-                )} */}
+                )}
               </Pressable>
             );
           })}
@@ -515,6 +539,20 @@ export default function ManagerOrdersScreen() {
           </View>
         )} */}
       </View>
+          {tab === "new" && waiting > 0 && !loading && (
+      <Pressable
+        onPress={() => {
+          load("new");
+          listRef.current?.scrollToOffset({ offset: 0, animated: true });
+        }}
+        className="mx-4 mt-2 flex-row items-center justify-center rounded-2xl py-3"
+        style={[cardShadow, { backgroundColor: colors.brand }]}>
+        <Ionicons name="notifications" size={16} color={colors.white} />
+        <Text className="ml-2 font-bold text-white">
+          {waiting} new order{waiting === 1 ? "" : "s"} · Tap to show
+        </Text>
+      </Pressable>
+    )}
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
@@ -533,6 +571,7 @@ export default function ManagerOrdersScreen() {
         </View>
       ) : (
         <FlatList
+          ref={listRef}
           data={data?.orders ?? []}
           keyExtractor={(o) => o._id}
           contentContainerStyle={{
