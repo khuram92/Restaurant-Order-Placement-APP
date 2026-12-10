@@ -55,12 +55,12 @@ function NotificationRow({
         cardShadow,
         { backgroundColor: unread ? colors.white : colors.mistLight },
       ]}>
-      {/* New order = olive bell · Cancelled = red ✕ */}
+      
       <View
         className="h-12 w-12 items-center justify-center rounded-2xl"
         style={{
           backgroundColor: cancelled
-            ? "#fde8e6"
+            ? "#b42318"
             : unread
               ? colors.brand
               : colors.brandSoft,
@@ -68,7 +68,7 @@ function NotificationRow({
         <Ionicons
           name={
             cancelled
-              ? "close-circle"
+              ? "close"
               : isReview
                 ? "star"
                 : isBroadcast
@@ -77,7 +77,7 @@ function NotificationRow({
           }
           size={22}
           color={
-            cancelled ? colors.danger : unread ? colors.white : colors.brand
+            cancelled ? colors.white : unread ? colors.white : colors.brand
           }
         />
       </View>

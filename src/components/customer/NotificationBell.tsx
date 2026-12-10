@@ -20,8 +20,7 @@ export default function NotificationBell({
       .catch(() => {});
   }, []);
 
-  // When the screen opens / comes back, and every 30 s while it's open
-  // When the screen opens / comes back
+
   useFocusEffect(
     useCallback(() => {
       refresh();
