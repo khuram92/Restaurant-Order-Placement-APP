@@ -30,3 +30,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row" },
   tile: { width: TILE, height: TILE },
 });
+export const screenBackground = ({ children }: { children: ReactNode }) => (
+  <AppBackground>{children}</AppBackground>
+);
