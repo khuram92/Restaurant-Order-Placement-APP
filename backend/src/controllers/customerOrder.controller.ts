@@ -60,6 +60,13 @@ export const createOrder = async (req: Request, res: Response) => {
     return res.status(400).json({ message: firstIssue(parsed.error) });
   const input = parsed.data;
   const customer = req.user!;
+  if (input.clientRequestId) {
+    const existing = await Order.findOne({
+      customerId: customer._id,
+      clientRequestId: input.clientRequestId,
+    });
+    if (existing) return res.status(200).json({ order: existing });
+  }
   const activeCount = await Order.countDocuments({
     customerId: customer._id,
     status: { $in: ACTIVE_STATUSES },
@@ -178,6 +185,7 @@ export const createOrder = async (req: Request, res: Response) => {
     };
     if (customer.phone) data.customerPhone = customer.phone;
     if (input.note) data.note = input.note;
+    if (input.clientRequestId) data.clientRequestId = input.clientRequestId;
     if (input.type === "delivery" && input.delivery) {
       const { area, instructions, location, ...rest } = input.delivery;
       data.delivery = {
@@ -202,7 +210,23 @@ export const createOrder = async (req: Request, res: Response) => {
         emitOrderEvent("order:new", order);
         return res.status(201).json({ order });
       } catch (error) {
-        const duplicate = (error as { code?: number }).code === 11000;
+        const err = error as {
+          code?: number;
+          keyPattern?: Record<string, unknown>;
+        };
+       
+        if (
+          err.code === 11000 &&
+          err.keyPattern?.clientRequestId &&
+          input.clientRequestId
+        ) {
+          const existing = await Order.findOne({
+            customerId: customer._id,
+            clientRequestId: input.clientRequestId,
+          });
+          if (existing) return res.status(200).json({ order: existing });
+        }
+        const duplicate = err.code === 11000;
         if (!duplicate || attempt >= 4) throw error;
         data.orderNumber = generateOrderNumber(restaurant.name);
       }
@@ -210,7 +234,7 @@ export const createOrder = async (req: Request, res: Response) => {
   } catch (error) {
     if (error instanceof OrderError)
       return res.status(error.status).json({ message: error.message });
-    throw error; // → error handler
+    throw error;
   }
 };
 

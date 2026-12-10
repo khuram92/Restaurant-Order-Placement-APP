@@ -1,4 +1,3 @@
-
 import type { CartRestaurant, CartSelection } from "./cart";
 export type OrderType = "dineIn" | "takeaway" | "delivery";
 
@@ -69,7 +68,7 @@ export interface Order {
   rejectReason?: string;
   cancelReason?: string;
   cancelledBy?: "customer" | "system";
-  prepMinutes?: number; 
+  prepMinutes?: number;
   readyBy?: string;
   reviewed?: boolean;
   createdAt: string;
@@ -83,14 +82,12 @@ export interface OrderListResponse {
   pages: number;
 }
 
-
 export interface ReorderPreview {
   restaurant: CartRestaurant & { isOpenNow: boolean };
   lines: CartSelection[];
   skipped: { name: string; reason: string }[];
   priceChanged: boolean;
 }
-
 
 export interface PlaceOrderInput {
   restaurantId: string;
@@ -113,6 +110,7 @@ export interface PlaceOrderInput {
   };
   dineIn?: { partySize: number };
   here?: { lat: number; lng: number };
+  clientRequestId?: string;
 }
 
 /** Manager order board */

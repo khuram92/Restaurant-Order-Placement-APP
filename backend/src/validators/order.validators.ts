@@ -31,6 +31,11 @@ export const createOrderSchema = z
       .min(1, "Your cart is empty")
       .max(50, "Too many items in one order"),
     note: z.string().trim().max(300, "Note is too long").optional(),
+    clientRequestId: z
+      .string()
+      .trim()
+      .regex(/^[A-Za-z0-9-]{8,64}$/, "Invalid request id")
+      .optional(),
     delivery: z
       .object({
         street: z

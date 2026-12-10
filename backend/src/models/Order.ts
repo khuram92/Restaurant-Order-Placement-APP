@@ -62,7 +62,7 @@ export interface IOrder {
   restaurantId: Types.ObjectId;
   restaurantName: string;
   type: OrderType;
-
+  clientRequestId?: string;
   items: IOrderItem[];
   subtotal: number;
   tax: number;
@@ -214,6 +214,7 @@ const orderSchema = new Schema<IOrder>(
     },
     rejectReason: { type: String, trim: true, maxlength: 200 },
     cancelReason: { type: String, trim: true, maxlength: 200 },
+    clientRequestId: { type: String, trim: true, maxlength: 64 },
     cancelledBy: { type: String, enum: ["customer", "system"] },
     prepMinutes: { type: Number, min: 1, max: 180 },
     readyBy: { type: Date },
@@ -234,7 +235,13 @@ orderSchema.index({ orderNumber: 1 }, { unique: true });
 orderSchema.index({ customerId: 1, createdAt: -1 }); // "My orders"
 orderSchema.index({ restaurantId: 1, status: 1, createdAt: -1 }); // manager's order board
 orderSchema.index({ status: 1, createdAt: 1 });
-
+orderSchema.index(
+  { customerId: 1, clientRequestId: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { clientRequestId: { $type: "string" } },
+  },
+);
 orderSchema.set("toJSON", {
   transform: (_doc, ret) => {
     const { __v: _v, ...rest } = ret;

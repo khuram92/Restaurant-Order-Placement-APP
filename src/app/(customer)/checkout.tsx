@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -44,6 +44,11 @@ const TYPE_HINT: Record<OrderType, string> = {
   takeaway: "Pick it up yourself",
   delivery: "We bring it to you",
 };
+
+const newRequestId = () =>
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}${Math.random()
+    .toString(36)
+    .slice(2, 12)}`;
 
 function Card({
   title,
@@ -252,6 +257,10 @@ export default function CheckoutScreen() {
 
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState("");
+  const requestId = useRef(newRequestId());
+  useEffect(() => {
+    requestId.current = newRequestId();
+  }, [lines]);
 
   if (!restaurant || lines.length === 0) {
     return (
@@ -372,6 +381,7 @@ export default function CheckoutScreen() {
       })),
       ...(note.trim() && { note: note.trim() }),
       ...(here && { here }),
+      clientRequestId: requestId.current,
     };
     if (type === "delivery") {
       input.delivery = {
