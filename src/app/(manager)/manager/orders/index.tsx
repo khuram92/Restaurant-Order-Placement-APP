@@ -312,6 +312,7 @@ export default function ManagerOrdersScreen() {
   searchRef.current = search;
   const shownNew = useRef<Set<string> | null>(null);
   const [waiting, setWaiting] = useState(0);
+  const heldIds = useRef<Set<string>>(new Set());
   const listRef = useRef<FlatListInstance>(null);
 
   // Wait 400 ms after typing stops before searching
@@ -333,15 +334,19 @@ export default function ManagerOrdersScreen() {
       if (quiet && which === "new" && !term && onScreen) {
         // Keep the list still: update the orders already shown, hold the rest
         const held = result.orders.filter((o) => !onScreen.has(o._id));
+        heldIds.current = new Set(held.map((o) => o._id));
         setWaiting(held.length);
         setData({
           ...result,
           orders: result.orders.filter((o) => onScreen.has(o._id)),
         });
       } else {
-        if (which === "new" && !term)
+        // Everything on the New tab is now on screen → nothing is waiting
+        if (which === "new" && !term) {
           shownNew.current = new Set(result.orders.map((o) => o._id));
-        setWaiting(0);
+          heldIds.current.clear();
+          setWaiting(0);
+        }
         setData(result);
       }
     } catch (err) {
@@ -361,16 +366,31 @@ export default function ManagerOrdersScreen() {
       : getCached<ManagerOrderListResponse>(`manager:orders:${tab}`);
     shownNew.current =
       tab === "new" && cached ? new Set(cached.orders.map((o) => o._id)) : null;
-    setWaiting(0);
+
     setData(cached ?? null);
     setLoading(!cached);
     load(tab);
   }, [tab, search, load]);
-  useOrderEvents(() => load(tabRef.current, true));
+  useOrderEvents((e) => {
+    // A new order arrived while the manager is on In progress / Past → banner
+    if (
+      e?.status === "pending" &&
+      tabRef.current !== "new" &&
+      !shownNew.current?.has(e.orderId)
+    ) {
+      heldIds.current.add(e.orderId);
+      setWaiting(heldIds.current.size);
+    }
+    // A waiting order was cancelled before being seen → take it off the banner
+    if (e?.status === "cancelled" && heldIds.current.delete(e.orderId)) {
+      setWaiting(heldIds.current.size);
+    }
+    load(tabRef.current, true);
+  });
 
   useFocusEffect(
     useCallback(() => {
-      load(tabRef.current);
+      load(tabRef.current, true);
     }, [load]),
   );
   useBackupRefresh(() => load(tabRef.current, true), 15000);
@@ -539,20 +559,22 @@ export default function ManagerOrdersScreen() {
           </View>
         )} */}
       </View>
-          {tab === "new" && waiting > 0 && !loading && (
-      <Pressable
-        onPress={() => {
-          load("new");
-          listRef.current?.scrollToOffset({ offset: 0, animated: true });
-        }}
-        className="mx-4 mt-2 flex-row items-center justify-center rounded-2xl py-3"
-        style={[cardShadow, { backgroundColor: colors.brand }]}>
-        <Ionicons name="notifications" size={16} color={colors.white} />
-        <Text className="ml-2 font-bold text-white">
-          {waiting} new order{waiting === 1 ? "" : "s"} · Tap to show
-        </Text>
-      </Pressable>
-    )}
+      {waiting > 0 && !loading && (
+        <Pressable
+          onPress={() => {
+            if (tab === "new") load("new");
+            else setTab("new"); // switching loads the New tab with everything
+            listRef.current?.scrollToOffset({ offset: 0, animated: true });
+          }}
+          className="mx-4 mt-2 flex-row items-center justify-center rounded-2xl py-3"
+          style={[cardShadow, { backgroundColor: colors.brand }]}>
+          <Ionicons name="notifications" size={16} color={colors.white} />
+          <Text className="ml-2 font-bold text-white">
+            {waiting} new order{waiting === 1 ? "" : "s"} ·{" "}
+            {tab === "new" ? "Tap to show" : "Tap to view"}
+          </Text>
+        </Pressable>
+      )}
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
