@@ -12,6 +12,7 @@ import { cardShadow, colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
 import { getBrandMenu } from "../../../../services/adminBrandMenuApi";
 import type { BrandMenuSummary } from "../../../../types/brandMenu";
+import { getCached, setCached } from "../../../../lib/screenCache";
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
@@ -26,14 +27,19 @@ function Stat({ value, label }: { value: number; label: string }) {
 
 /** Super Admin: one menu for every branch */
 export default function BrandMenuScreen() {
-  const [summary, setSummary] = useState<BrandMenuSummary | null>(null);
+  const [summary, setSummary] = useState<BrandMenuSummary | null>(
+    () => getCached<BrandMenuSummary>("admin:brand-menu") ?? null,
+  );
   const [error, setError] = useState("");
 
   useFocusEffect(
     useCallback(() => {
       setError("");
       getBrandMenu()
-        .then(setSummary)
+        .then((fresh) => {
+          setCached("admin:brand-menu", fresh);
+          setSummary(fresh);
+        })
         .catch((err) => setError(getErrorMessage(err)));
     }, []),
   );

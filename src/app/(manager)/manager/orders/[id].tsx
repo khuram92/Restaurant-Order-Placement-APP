@@ -24,7 +24,7 @@ import PrepTimeSheet from "../../../../components/manager/PrepTimeSheet";
 import RejectSheet from "../../../../components/manager/RejectSheet";
 import { cardShadow, colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
-import { useBackupRefresh,useOrderEvents } from "../../../../lib/realtime";
+import { useBackupRefresh, useOrderEvents } from "../../../../lib/realtime";
 import {
   delayOrder,
   getRestaurantOrder,
@@ -46,7 +46,7 @@ import {
   stoppedLabel,
   timeAgo,
 } from "../../../../utils/orderFormat";
-
+import { getCached, setCached } from "../../../../lib/screenCache";
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
 const FINISHED: OrderStatus[] = ["completed", "rejected", "cancelled"];
@@ -136,8 +136,12 @@ function BillRow({
 export default function ManagerOrderDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
-  const [order, setOrder] = useState<Order | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [order, setOrder] = useState<Order | null>(
+    () => getCached<Order>(`order:manager:${id}`) ?? null,
+  );
+  const [loading, setLoading] = useState(
+    () => !getCached(`order:manager:${id}`),
+  );
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -148,7 +152,9 @@ export default function ManagerOrderDetailScreen() {
   const load = useCallback(async () => {
     setError("");
     try {
-      setOrder(await getRestaurantOrder(String(id)));
+      const fresh = await getRestaurantOrder(String(id));
+      setCached(`order:manager:${id}`, fresh);
+      setOrder(fresh);
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {

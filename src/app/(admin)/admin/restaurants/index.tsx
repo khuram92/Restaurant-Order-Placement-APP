@@ -11,11 +11,13 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { getCached, setCached } from "../../../../lib/screenCache";
 import { cardShadow, colors } from "../../../../constants/theme";
 import { getErrorMessage } from "../../../../lib/api";
 import { listRestaurants } from "../../../../services/adminRestaurantApi";
 import type {
   Restaurant,
+  RestaurantListResponse,
   RestaurantStatusFilter,
 } from "../../../../types/restaurant";
 
@@ -132,14 +134,20 @@ function RestaurantCard({ item }: { item: Restaurant }) {
 
 // ---------- Screen ----------
 export default function AdminRestaurantsScreen() {
-  const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+  const firstCache = getCached<RestaurantListResponse>("admin:restaurants:all");
+  const [restaurants, setRestaurants] = useState<Restaurant[]>(
+    () => firstCache?.restaurants ?? [],
+  );
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [status, setStatus] = useState<RestaurantStatusFilter>("all");
-  const [page, setPage] = useState(1);
-  const [pages, setPages] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(() => firstCache?.page ?? 1);
+  const [pages, setPages] = useState(() => firstCache?.pages ?? 1);
+  const [total, setTotal] = useState(() => firstCache?.total ?? 0);
+  const [loading, setLoading] = useState(() => !firstCache);
+  const [shownFor, setShownFor] = useState<string | null>(() =>
+    firstCache ? "|all" : null,
+  );
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
@@ -171,6 +179,10 @@ export default function AdminRestaurantsScreen() {
         setPage(res.page);
         setPages(res.pages);
         setTotal(res.total);
+        if (mode === "replace") {
+          setShownFor(`${debouncedSearch}|${status}`);
+          if (!debouncedSearch) setCached(`admin:restaurants:${status}`, res);
+        }
       } catch (err) {
         if (id === requestId.current) setError(getErrorMessage(err));
       } finally {
@@ -185,12 +197,30 @@ export default function AdminRestaurantsScreen() {
   );
 
   // Reload when the search/filter changes, and when coming back to this screen
+  const filterKey = `${debouncedSearch}|${status}`;
+
+  // Filter or search changed (and on open): show this filter's last list right away
+  useEffect(() => {
+    const cached = debouncedSearch
+      ? undefined
+      : getCached<RestaurantListResponse>(`admin:restaurants:${status}`);
+    if (cached) {
+      setRestaurants(cached.restaurants);
+      setPage(cached.page);
+      setPages(cached.pages);
+      setTotal(cached.total);
+      setShownFor(`${debouncedSearch}|${status}`);
+    }
+    setLoading(!cached);
+  }, [debouncedSearch, status]);
+
   useFocusEffect(
     useCallback(() => {
-      setLoading(true);
       load(1, "replace");
     }, [load]),
   );
+
+  const ready = !loading && shownFor === filterKey;
 
   const onRefresh = () => {
     setRefreshing(true);
@@ -272,7 +302,7 @@ export default function AdminRestaurantsScreen() {
           })}
         </View>
 
-        {!loading && !error && (
+        {ready && !error && (
           <Text className="mb-1 mt-3 text-xs text-brand-light">
             {total} restaurant{total === 1 ? "" : "s"}
           </Text>
@@ -280,7 +310,7 @@ export default function AdminRestaurantsScreen() {
       </View>
 
       {/* Content */}
-      {loading ? (
+      {!ready && !error ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator color={colors.brand} size="large" />
         </View>

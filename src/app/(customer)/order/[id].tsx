@@ -40,6 +40,7 @@ import {
   showsEta,
   trackerSteps,
 } from "../../../utils/orderFormat";
+import { getCached, setCached } from "../../../lib/screenCache";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
@@ -359,8 +360,12 @@ export default function OrderScreen() {
     placed?: string;
   }>();
   const insets = useSafeAreaInsets();
-  const [order, setOrder] = useState<Order | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [order, setOrder] = useState<Order | null>(
+    () => getCached<Order>(`order:customer:${id}`) ?? null,
+  );
+  const [loading, setLoading] = useState(
+    () => !getCached(`order:customer:${id}`),
+  );
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [cancelling, setCancelling] = useState(false);
@@ -370,7 +375,9 @@ export default function OrderScreen() {
   const load = useCallback(async () => {
     setError("");
     try {
-      setOrder(await getMyOrder(String(id)));
+      const fresh = await getMyOrder(String(id));
+      setCached(`order:customer:${id}`, fresh);
+      setOrder(fresh);
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {

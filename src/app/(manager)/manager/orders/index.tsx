@@ -36,6 +36,7 @@ import {
   stoppedLabel,
   timeAgo,
 } from "../../../../utils/orderFormat";
+import { getCached, setCached } from "../../../../lib/screenCache";
 
 const TABS: { key: ManagerOrderTab; label: string }[] = [
   { key: "new", label: "New" },
@@ -290,8 +291,12 @@ function OrderCard({
 // ---------- Screen ----------
 export default function ManagerOrdersScreen() {
   const [tab, setTab] = useState<ManagerOrderTab>("new");
-  const [data, setData] = useState<ManagerOrderListResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<ManagerOrderListResponse | null>(
+    () => getCached<ManagerOrderListResponse>("manager:orders:new") ?? null,
+  );
+  const [loading, setLoading] = useState(
+    () => !getCached("manager:orders:new"),
+  );
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
@@ -316,21 +321,27 @@ export default function ManagerOrdersScreen() {
     try {
       const term = searchRef.current;
       const result = await listRestaurantOrders(which, 1, term);
-
+      result.orders.forEach((o) => setCached(`order:manager:${o._id}`, o));
+      if (!term) setCached(`manager:orders:${which}`, result);
       if (tabRef.current === which && searchRef.current === term)
         setData(result);
     } catch (err) {
       if (tabRef.current === which) setError(getErrorMessage(err));
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if (tabRef.current === which) {
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
   }, []);
 
   // Load when the tab or the search changes
   useEffect(() => {
-    setLoading(true);
-    setData(null);
+    const cached = search
+      ? undefined
+      : getCached<ManagerOrderListResponse>(`manager:orders:${tab}`);
+    setData(cached ?? null);
+    setLoading(!cached);
     load(tab);
   }, [tab, search, load]);
   useOrderEvents(() => load(tabRef.current));

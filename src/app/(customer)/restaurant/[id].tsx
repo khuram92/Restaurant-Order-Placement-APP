@@ -39,6 +39,7 @@ import { useCart } from "../../../context/CartContext";
 import { getErrorMessage } from "../../../lib/api";
 import { getQuickPosition } from "../../../lib/location";
 import { setMyLocation, useMyLocation } from "../../../lib/myLocation";
+import { getCached, setCached } from "../../../lib/screenCache";
 import {
   getCustomerMenu,
   getCustomerRestaurant,
@@ -462,15 +463,22 @@ function InfoSheet({
     </Modal>
   );
 }
-
+type CachedBranch = {
+  restaurant: CustomerRestaurant;
+  menu: MenuCategoryWithItems[];
+};
 // ---------- Screen ----------
 export default function CustomerRestaurantScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
 
-  const [restaurant, setRestaurant] = useState<CustomerRestaurant | null>(null);
-  const [menu, setMenu] = useState<MenuCategoryWithItems[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [restaurant, setRestaurant] = useState<CustomerRestaurant | null>(
+    () => getCached<CachedBranch>(`branch:${id}`)?.restaurant ?? null,
+  );
+  const [menu, setMenu] = useState<MenuCategoryWithItems[]>(
+    () => getCached<CachedBranch>(`branch:${id}`)?.menu ?? [],
+  );
+  const [loading, setLoading] = useState(() => !getCached(`branch:${id}`));
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [infoOpen, setInfoOpen] = useState(false);
@@ -479,13 +487,15 @@ export default function CustomerRestaurantScreen() {
   // ---------- Sticky category tabs ----------
   const scrollRef = useRef<ScrollViewInstance>(null);
   const tabsRef = useRef<ScrollViewInstance>(null);
-  const menuTop = useRef(0); // y of the menu block inside the page
-  const barHeight = useRef(0); // height of the sticky tab bar
-  const sectionY = useRef<Record<string, number>>({}); // y of each category inside the menu block
-  const tabX = useRef<Record<string, number>>({}); // x of each tab chip
-  const jumping = useRef(false); // true while scrolling after a tab tap
-  const [activeId, setActiveId] = useState<string | null>(null);
-  // Shared location (set by Nearest on Home, checkout, or the check below)
+  const menuTop = useRef(0);
+  const barHeight = useRef(0);
+  const sectionY = useRef<Record<string, number>>({});
+  const tabX = useRef<Record<string, number>>({});
+  const jumping = useRef(false);
+  const [activeId, setActiveId] = useState<string | null>(
+    () => getCached<CachedBranch>(`branch:${id}`)?.menu[0]?._id ?? null,
+  );
+
   const myLoc = useMyLocation();
   const here = useMemo(
     () => (myLoc ? { lat: myLoc.lat, lng: myLoc.lng } : null),
@@ -513,6 +523,7 @@ export default function CustomerRestaurantScreen() {
         getCustomerRestaurant(String(id)),
         getCustomerMenu(String(id)),
       ]);
+      setCached<CachedBranch>(`branch:${id}`, { restaurant: r, menu: m });
       setRestaurant(r);
       setMenu(m);
       setActiveId((prev) => prev ?? m[0]?._id ?? null);
@@ -850,7 +861,7 @@ export default function CustomerRestaurantScreen() {
         </View>
 
         <View
-          className="mt-4 py-2 bg-mist"
+          className="mt-12 py-2 bg-mist"
           onLayout={(e: LayoutChangeEvent) =>
             (barHeight.current = e.nativeEvent.layout.height)
           }>
@@ -859,7 +870,7 @@ export default function CustomerRestaurantScreen() {
               ref={tabsRef}
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
+              contentContainerStyle={{ gap: 8, paddingHorizontal: 1 }}>
               {menu.map((c) => {
                 const active = c._id === activeId;
                 return (

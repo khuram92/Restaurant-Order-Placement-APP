@@ -20,6 +20,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { getCached, setCached } from "../../../lib/screenCache";
 import { SafeAreaView } from "react-native-safe-area-context";
 import LastBranchCard from "../../../components/customer/LastBranchCard";
 import NotificationBell from "../../../components/customer/NotificationBell";
@@ -51,21 +52,23 @@ const NEAREST_KM = 60;
 export default function CustomerHome() {
   const { user, signOut } = useAuth();
 
-  const [restaurants, setRestaurants] = useState<CustomerRestaurant[]>([]);
+  const [restaurants, setRestaurants] = useState<CustomerRestaurant[]>(
+    () => getCached<CustomerRestaurant[]>("customer:branches") ?? [],
+  );
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [service, setService] = useState<ServiceKey | null>(null);
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !getCached("customer:branches"));
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
 
   const requestId = useRef(0);
-  // Shared with the restaurant page and checkout
+  const hasList = useRef(restaurants.length > 0);
   const myLoc = useMyLocation();
   const here = useMemo(
     () => (myLoc ? { lat: myLoc.lat, lng: myLoc.lng } : null),
@@ -126,6 +129,11 @@ export default function CustomerHome() {
         setRestaurants((prev) =>
           mode === "append" ? [...prev, ...res.restaurants] : res.restaurants,
         );
+        if (mode === "replace") {
+          hasList.current = true;
+          if (!debouncedSearch && !service)
+            setCached("customer:branches", res.restaurants);
+        }
         setPage(res.page);
         setPages(res.pages);
       } catch (err) {
@@ -143,7 +151,7 @@ export default function CustomerHome() {
 
   useFocusEffect(
     useCallback(() => {
-      setLoading(true);
+      if (!hasList.current) setLoading(true);
       load(1, "replace");
     }, [load]),
   );

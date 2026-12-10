@@ -21,12 +21,14 @@ import type {
   MenuCategory,
   MenuCategoryWithItems,
   MenuItem,
+  MenuResponse
 } from "../../types/menu";
 import {
   ITEM_TAGS,
   itemPriceText,
   itemServesText,
 } from "../../utils/menuFormat";
+import { getCached, setCached } from "../../lib/screenCache";
 import CategorySheet from "./CategorySheet";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
@@ -178,9 +180,12 @@ function ItemRow({
 
 export default function MenuEditor({ menuApi, onOpenItem }: Props) {
   const insets = useSafeAreaInsets();
-  const [categories, setCategories] = useState<MenuCategoryWithItems[]>([]);
-  const [cuisines, setCuisines] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cached = getCached<MenuResponse>(menuApi.cacheKey);
+  const [categories, setCategories] = useState<MenuCategoryWithItems[]>(
+    cached?.categories ?? [],
+  );
+  const [cuisines, setCuisines] = useState<string[]>(cached?.cuisines ?? []);
+  const [loading, setLoading] = useState(!cached);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false); // a reorder/toggle is saving
@@ -196,6 +201,7 @@ export default function MenuEditor({ menuApi, onOpenItem }: Props) {
     setError("");
     try {
       const menu = await menuApi.getMenu();
+      setCached(menuApi.cacheKey, menu);
       setCategories(menu.categories);
       setCuisines(menu.cuisines);
     } catch (err) {

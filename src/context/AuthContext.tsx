@@ -17,6 +17,7 @@ import { getToken, removeToken, saveToken } from "../lib/storage";
 import { getMe, renewSession } from "../services/authApi";
 import { removePushToken } from "../services/pushApi";
 import type { User } from "../types/auth";
+import { clearScreenCache } from "../lib/screenCache";
 
 interface AuthContextValue {
   user: User | null;
@@ -63,6 +64,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const signIn = useCallback(async (token: string, newUser: User) => {
+    clearScreenCache();
     await saveToken(token);
     setUser(newUser);
   }, []);
@@ -72,6 +74,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (pushToken) await removePushToken(pushToken).catch(() => {});
     await removeToken();
     clearMyLocation();
+    clearScreenCache();
     setUser(null);
   }, []);
   const ending = useRef(false);
@@ -82,6 +85,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       void (async () => {
         await removeToken();
         clearMyLocation();
+        clearScreenCache();
         setUser(null);
         Alert.alert(
           "You've been signed out",

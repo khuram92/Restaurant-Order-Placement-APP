@@ -9,6 +9,7 @@ import type {
 import type { PickedImage } from "../types/restaurant";
 
 export const createMenuApi = (base: string) => ({
+  cacheKey: `menu:${base}`,
   getMenu: async () => {
     const { data } = await api.get<MenuResponse>(base);
     return data;

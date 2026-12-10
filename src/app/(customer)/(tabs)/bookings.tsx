@@ -30,7 +30,7 @@ import {
   timeAgo,
   trackerSteps,
 } from "../../../utils/orderFormat";
-
+import { getCached, setCached } from "../../../lib/screenCache";
 type Tab = "active" | "past";
 
 const STOPPED: OrderStatus[] = ["rejected", "cancelled"];
@@ -210,15 +210,22 @@ function BookingCard({ order }: { order: Order }) {
     </Pressable>
   );
 }
-
+type CachedOrders = {
+  list: OrderListResponse;
+  counts: { active: number; past: number };
+};
+const cacheKey = (tab: Tab) => `customer:orders:${tab}`;
 // ---------- Screen ----------
 export default function BookingsScreen() {
   const [tab, setTab] = useState<Tab>("active");
-  const [data, setData] = useState<OrderListResponse | null>(null);
-  const [counts, setCounts] = useState<{ active: number; past: number } | null>(
-    null,
+  const [data, setData] = useState<OrderListResponse | null>(
+    () => getCached<CachedOrders>(cacheKey("active"))?.list ?? null,
   );
-  const [loading, setLoading] = useState(true);
+  const [shownTab, setShownTab] = useState<Tab>("active");
+  const [counts, setCounts] = useState<{ active: number; past: number } | null>(
+    () => getCached<CachedOrders>(cacheKey("active"))?.counts ?? null,
+  );
+  const [loading, setLoading] = useState(() => !getCached(cacheKey("active")));
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
@@ -234,24 +241,34 @@ export default function BookingsScreen() {
         which === "active" ? null : listMyOrders("active", 1),
         which === "past" ? null : listMyOrders("past", 1),
       ]);
-      if (tabRef.current !== which) return; // the user switched tabs meanwhile
-      setData(list);
-      setCounts({
+      const freshCounts = {
         active: which === "active" ? list.total : (active?.total ?? 0),
         past: which === "past" ? list.total : (past?.total ?? 0),
-      });
+      };
+      setCached<CachedOrders>(cacheKey(which), { list, counts: freshCounts });
+      list.orders.forEach((o) => setCached(`order:customer:${o._id}`, o));
+      if (tabRef.current !== which) return; // the user switched tabs meanwhile
+      setData(list);
+      setShownTab(which);
+      setCounts(freshCounts);
     } catch (err) {
       if (tabRef.current === which) setError(getErrorMessage(err));
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if (tabRef.current === which) {
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
   }, []);
 
-  // Switch tab → load it
   useEffect(() => {
-    setLoading(true);
-    setData(null);
+    const cached = getCached<CachedOrders>(cacheKey(tab));
+    setData(cached?.list ?? null);
+    if (cached) {
+      setShownTab(tab);
+      setCounts(cached.counts);
+    }
+    setLoading(!cached);
     load(tab);
   }, [tab, load]);
   useOrderEvents(() => load(tabRef.current));
@@ -337,7 +354,7 @@ export default function BookingsScreen() {
         </SafeAreaView>
       </View>
 
-      {loading ? (
+      {loading || shownTab !== tab ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator size="large" color={colors.brand} />
         </View>
@@ -402,7 +419,7 @@ export default function BookingsScreen() {
                   style={{ backgroundColor: colors.brand }}>
                   <Ionicons name="storefront" size={16} color={colors.white} />
                   <Text className="ml-1.5 font-bold text-white">
-                    Browse restaurants
+                    Browse cafe
                   </Text>
                 </Pressable>
               )}

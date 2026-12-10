@@ -37,6 +37,7 @@ import { deliveryFeeFor } from "../../utils/deliveryFee";
 import { distanceKm, formatKm } from "../../utils/geo";
 import { money } from "../../utils/menuFormat";
 import { ORDER_TYPE_INFO, ORDERABLE_TYPES } from "../../utils/orderFormat";
+import { setCached } from "../../lib/screenCache";
 
 const PK_PHONE = /^03\d{9}$/;
 const TYPE_HINT: Record<OrderType, string> = {
@@ -399,6 +400,7 @@ export default function CheckoutScreen() {
     setPlacing(true);
     try {
       const order = await placeOrder(input);
+      setCached(`order:customer:${order._id}`, order);
       clear();
       if (type === "delivery" && saveAs !== "none" && input.delivery) {
         const { location, ...rest } = input.delivery;
