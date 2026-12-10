@@ -34,7 +34,6 @@ interface Props {
   onDone: () => void;
 }
 
-
 export default function AnimatedSplash({ ready, onDone }: Props) {
   const scale = useSharedValue(1);
   const opacity = useSharedValue(1);
@@ -47,7 +46,7 @@ export default function AnimatedSplash({ ready, onDone }: Props) {
     started.current = true;
     shownAt.current = Date.now();
     void SplashScreen.hideAsync();
-       scale.set(
+    scale.set(
       withRepeat(
         withSequence(withTiming(1.05, BREATHE), withTiming(1, BREATHE)),
         -1,
@@ -63,7 +62,7 @@ export default function AnimatedSplash({ ready, onDone }: Props) {
     const visibleFor = shownAt.current ? Date.now() - shownAt.current : 0;
     const timer = setTimeout(
       () => {
-                cancelAnimation(scale);
+        cancelAnimation(scale);
         // Gentle zoom from wherever the breath is right now
         scale.set(withTiming(1.12, EXIT_ZOOM));
         // Fade starts a moment after the zoom, so it reads as one smooth motion
@@ -87,9 +86,7 @@ export default function AnimatedSplash({ ready, onDone }: Props) {
   }));
 
   return (
-    <Animated.View
-      pointerEvents="none"
-      style={[styles.root, backgroundStyle]}>
+    <Animated.View pointerEvents="none" style={[styles.root, backgroundStyle]}>
       <Animated.View style={logoStyle}>
         <Image
           source={SPLASH_IMAGE}

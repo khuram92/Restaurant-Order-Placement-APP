@@ -4,9 +4,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { deleteCart, loadCart, saveCart } from "../lib/cartStorage";
 import type { CartLine, CartRestaurant, CartSelection } from "../types/cart";
 import { useAuth } from "./AuthContext";
 
@@ -48,11 +50,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [restaurant, setRestaurant] = useState<CartRestaurant | null>(null);
   const [lines, setLines] = useState<CartLine[]>([]);
 
-  // A different (or no) user = a fresh cart
+    const userId = user?._id;
+  
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const previousUser = useRef<string | undefined>(undefined);
+
+  
   useEffect(() => {
-    setRestaurant(null);
-    setLines([]);
-  }, [user?._id]);
+    const saved = userId ? loadCart(userId) : null;
+    setRestaurant(saved?.restaurant ?? null);
+    setLines(saved?.lines ?? []);
+
+    
+    if (!userId && previousUser.current) deleteCart(previousUser.current);
+    previousUser.current = userId;
+
+    setLoadedFor(userId ?? null);
+  }, [userId]);
+  useEffect(() => {
+    if (!userId || loadedFor !== userId) return;
+    saveCart(userId, restaurant, lines);
+  }, [userId, loadedFor, restaurant, lines]);
 
   const clear = useCallback(() => {
     setRestaurant(null);
@@ -137,7 +155,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
-/** const { lines, add, itemCount } = useCart(); */
 export const useCart = () => {
   const ctx = useContext(CartContext);
   if (!ctx) throw new Error("useCart must be used inside <CartProvider>");
