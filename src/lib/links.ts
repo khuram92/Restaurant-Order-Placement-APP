@@ -15,7 +15,7 @@ export const openInApp = (url: string) =>
   });
 
 export const SUPPORT = {
-  phone: "+923XXXXXXXXX", 
-  whatsapp: "923XXXXXXXXX", 
-  email: "your-real-email@gmail.com",
+  phone: "+923214106223",
+  whatsapp: "+923214106223",
+  email: "mohsin@suavesolutions.net",
 };
