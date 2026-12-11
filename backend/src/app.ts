@@ -25,18 +25,7 @@ if (process.env.TRUST_PROXY)
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
-if (process.env.NODE_ENV !== "production") {
-  app.use((req, res, next) => {
-    const start = performance.now();
-    res.on("finish", () => {
-      const ms = Math.round(performance.now() - start);
-      console.log(
-        `⏱️ ${req.method} ${req.originalUrl} ${res.statusCode} ${ms}ms`,
-      );
-    });
-    next();
-  });
-}
+
 app.use(
   "/api",
   rateLimit({

@@ -138,7 +138,7 @@ export default function LoginScreen() {
             }}>
             {/* Input */}
             <Text className="mb-2 text-base font-semibold text-brand-dark">
-              Phone or Email
+              Email
             </Text>
             <View
               className="flex-row items-center rounded-2xl border-2 px-4"
@@ -160,7 +160,7 @@ export default function LoginScreen() {
                 }}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
-                placeholder="03001234567 or you@example.com"
+                placeholder=" you@example.com" 
                 placeholderTextColor={colors.placeholder}
                 autoCapitalize="none"
                 autoCorrect={false}
